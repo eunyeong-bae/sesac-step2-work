@@ -11,7 +11,6 @@ from dotenv import load_dotenv
 API_URL = "https://api.themoviedb.org/3/genre/movie/list"
 OUTPUT_PATH = Path(__file__).resolve().parent / "outputs" / "movie_genres_ko.json"
 
-
 def main():
     load_dotenv()
     token = os.getenv("TMDB_ACCESS_TOKEN")
