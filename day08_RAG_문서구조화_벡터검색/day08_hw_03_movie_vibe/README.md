@@ -125,12 +125,12 @@ day08_hw_03_movie_vibe/
 
 **목표:** `streamlit_app.py` 의 `make_reply` 에서 Solar 를 바로 부르는 줄 대신 6단계 추천 함수를 불러, 답 말풍선에 추천 답, 뽑은 조건, 영화 카드를 보입니다. 카드에는 제목, 개봉일, 장르, 평점, 줄거리 앞부분을 둡니다.
 
-- [ ] Codex 요청(화면 구성): "추천 답과 뽑은 조건, 영화 카드를 말풍선에 어떻게 보이면 좋을지, 벡터 DB 와 모델을 질문마다 새로 만들지 않으려면 어떻게 하면 되는지 추천해 줘"
-- [ ] 05절에 기술적 의사결정 적기
-- [ ] Codex 요청(구현 계획): "streamlit_app.py 의 make_reply 가 6단계 추천 함수를 부르고 추천 답과 뽑은 조건, 영화 카드를 보이도록 고치는 구현 계획을 보여 줘"
-- [ ] 계획을 읽고 승인한 뒤 구현
-- [ ] 화면에서 질문 3개를 넣고 대화가 쌓인 화면을 캡처해 `outputs/` 에 저장하기
-- [ ] commit
+- [v] Codex 요청(화면 구성): "추천 답과 뽑은 조건, 영화 카드를 말풍선에 어떻게 보이면 좋을지, 벡터 DB 와 모델을 질문마다 새로 만들지 않으려면 어떻게 하면 되는지 추천해 줘"
+- [v] 05절에 기술적 의사결정 적기
+- [v] Codex 요청(구현 계획): "streamlit_app.py 의 make_reply 가 6단계 추천 함수를 부르고 추천 답과 뽑은 조건, 영화 카드를 보이도록 고치는 구현 계획을 보여 줘"
+- [v] 계획을 읽고 승인한 뒤 구현
+- [v] 화면에서 질문 3개를 넣고 대화가 쌓인 화면을 캡처해 `outputs/` 에 저장하기
+- [v] commit
 
 ## 05. 기술적 의사결정
 
@@ -203,6 +203,9 @@ popularity	실수, 선택	인기도 조건을 쓸 때만 포함
   - 질문 조건은 Chroma가 지원하는 metadata 필터로 제한하고, 줄거리 관련성은 Solar 임베딩 의미 검색으로 찾는다. 검색된 상위 3편만 답변 근거로 제공하며, 카드의 사실 필드는 Document에서 가져와 답변과 분리한다.
 
 ### 7단계 Streamlit 대화 화면
-- 에이전트 추천과 근거:
-- 내 의견:
+- 에이전트 추천과 근거: 확인한 `streamlit_app.py`는 assistant 말풍선에 문자열만 표시하고, 6단계 `recommend_movie`는 `answer`, `applied_conditions`, `recommendations`를 반환함. 답변과 검색 조건을 먼저 표시하고, 영화는 읽기 쉽도록 세로 카드로 한 편씩 보여 주며 카드에 제목·개봉일·장르·평점·유사도·줄거리 앞부분을 넣고 전체 줄거리는 접어서 보는 방식을 추천함. `st.chat_message` 컨테이너 안에는 텍스트와 다른 Streamlit 요소를 함께 넣을 수 있음 ([공식 문서](https://docs.streamlit.io/develop/api-reference/chat/st.chat_message)).
+- 내 의견: 추천 답과 검색 조건을 assistant 말풍선에 함께 보여 주고, 영화 카드는 세로로 한 편씩 표시하는 방식을 선택함. 긴 줄거리는 접어 화면을 읽기 쉽게 함.
 - 최종 결정과 이유:
+  - assistant 말풍선은 추천 답, 적용 조건, 영화 카드 순서로 표시한다. 조건이 없으면 “metadata 필터 없이 줄거리 의미로 검색”이라고 안내하고, 결과가 없으면 영화 카드 없이 추천 함수의 안내 답만 표시한다.
+  - 대화 기록에 assistant 답변 문자열만 저장하면 화면이 다시 그려질 때 영화 카드와 조건을 복원할 수 없으므로, assistant 항목에 추천 함수의 구조화 반환값도 저장하고 같은 렌더링 함수로 다시 표시한다.
+  - `recommend_movies.py`의 `load_chat_model`과 `search_movies.py`의 `get_vector_store`가 각각 `lru_cache`로 재사용되므로 `make_reply`에서는 `recommend_movie(question)`만 부르고 질문마다 모델이나 벡터 DB를 새로 만들지 않는다. 별도 `load_llm`을 함께 호출하면 모델 객체가 중복될 수 있어 추천 함수 연결 후 사용하지 않는다. Streamlit도 모델과 데이터베이스 연결 같은 공유 리소스에 `st.cache_resource` 사용을 안내함 ([공식 문서](https://docs.streamlit.io/develop/concepts/architecture/caching#stcache_resource)).
