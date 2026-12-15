@@ -1,0 +1,5 @@
+설정,Faithfulness,Answer Relevancy,Answer Correctness,Context Precision,Context Recall,Context Relevancy
+기법 없음,0.91,0.88,0.79,0.77,0.97,0.19
+하이브리드만,0.92,0.88,0.79,0.76,0.97,0.19
+리랭킹만,0.94,0.9,0.82,0.79,0.97,0.19
+둘 다,0.93,0.9,0.82,0.78,0.97,0.19
