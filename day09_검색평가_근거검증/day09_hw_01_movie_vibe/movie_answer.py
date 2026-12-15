@@ -49,6 +49,7 @@ def get_llm():
     return ChatUpstage(model="solar-mini-4-5",
                        base_url="https://api.upstage.ai/v1",
                        temperature=0,   # 실행마다 답이 덜 달라지게 함
+                       timeout=60,      # 60초 안에 답이 안 오면 끊고 다시 보냄(정하지 않으면 10분까지 기다림)
                        max_retries=6)   # 요청 한도에 걸리면 기다렸다 다시 보냄
 
 
