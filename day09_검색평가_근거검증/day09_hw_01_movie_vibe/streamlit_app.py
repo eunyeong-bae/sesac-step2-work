@@ -31,6 +31,7 @@ def load_llm():
 def make_reply(messages):
     """지난 대화와 마지막 질문을 받아 답 글을 돌려줍니다."""
     # TODO 10단계: 아래 두 줄 대신 9단계 답 함수에 마지막 질문 messages[-1]["content"] 를 넘겨, 근거 번호가 붙은 답이나 확인 불가 문장을 돌려줍니다
+    # 카드와 안내를 보이려면 답 말풍선을 그리는 곳과 대화 기록 저장도 함께 고칩니다
     history = [("system", SYSTEM_PROMPT)] + [(m["role"], m["content"]) for m in messages]  # 시스템 지시 뒤에 지난 대화를 잇습니다
     return load_llm().invoke(history).content  # Solar 의 답 글
 
