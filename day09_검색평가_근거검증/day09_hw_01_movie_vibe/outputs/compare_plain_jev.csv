@@ -1,0 +1,1015 @@
+﻿문항,지표,점수,통과,이유
+1,Answer Correctness,0.84,True,"Decided by jev (TypeSafe AI), minimum confidence 0.68.
+1. actual_output 은 expected_output 과 같은 사실을 말한다. -> likely holds (P(yes)=0.84, confidence=0.68)
+Score: 0.84 (weighted mean of 1 applicable question)."
+1,Answer Relevancy,0.6808333333333333,True,"Decided by jev (TypeSafe AI), minimum confidence 0.02.
+1. Every statement in `actual_output` is relevant to addressing `input`. -> unclear (P(yes)=0.49, confidence=0.02, weight=2)
+2. `actual_output` directly addresses what `input` asks for, rather than a different or broader topic. -> clearly holds (P(yes)=0.96, confidence=0.92)
+3. How much of `actual_output` is relevant to addressing `input`? -> ""Most of it"", leaning ""All of it"" (expected level=0.78 of 1.00, confidence=0.52)
+Score: 0.68 (weighted mean of 3 applicable questions)."
+1,Context Precision,0.915,True,"Decided by jev (TypeSafe AI), minimum confidence 0.70.
+1. In `retrieval_context`, every document useful for arriving at `expected_output` for `input` is listed before every document that is not useful. -> clearly holds (P(yes)=0.85, confidence=0.70, weight=2)
+2. The first document in `retrieval_context` is useful for arriving at `expected_output` for `input`. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How well are the documents in `retrieval_context` ordered, with the ones useful for arriving at `expected_output` for `input` first? -> ""Useful documents are all first"" (expected level=0.98 of 1.00, confidence=0.93)
+Score: 0.92 (weighted mean of 3 applicable questions)."
+1,Context Recall,0.9766666666666667,True,"Decided by jev (TypeSafe AI), minimum confidence 0.94.
+1. Every sentence in `expected_output` can be attributed to the facts in `retrieval_context`. -> clearly holds (P(yes)=0.97, confidence=0.94, weight=2)
+2. `retrieval_context` contains the key facts needed to write `expected_output`. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How much of `expected_output` can be attributed to the facts in `retrieval_context`? -> ""All of it"" (expected level=0.99 of 1.00, confidence=0.97)
+Score: 0.98 (weighted mean of 3 applicable questions)."
+1,Context Relevancy,0.4275,False,"Decided by jev (TypeSafe AI), minimum confidence 0.20.
+1. Every statement in `retrieval_context` is relevant to addressing `input`. -> likely fails (P(yes)=0.27, confidence=0.46, weight=2)
+2. Every node in `retrieval_context` contains at least one statement relevant to addressing `input`. -> unclear (P(yes)=0.60, confidence=0.20)
+3. How much of `retrieval_context` is relevant to addressing `input`? -> ""Less than half"", leaning ""Most of it"" (expected level=0.57 of 1.00, confidence=0.28)
+Score: 0.43 (weighted mean of 3 applicable questions)."
+1,Faithfulness,0.935,True,"Decided by jev (TypeSafe AI), minimum confidence 0.84.
+1. Every factual claim in `actual_output` is supported by the facts in `retrieval_context`. -> clearly holds (P(yes)=0.92, confidence=0.84, weight=2)
+2. No claim in `actual_output` contradicts the facts in `retrieval_context`. -> clearly holds (P(yes)=0.93, confidence=0.86)
+3. How much of `actual_output` is grounded in the facts in `retrieval_context`? -> ""Fully grounded"" (expected level=0.97 of 1.00, confidence=0.92)
+Score: 0.94 (weighted mean of 3 applicable questions)."
+2,Answer Correctness,0.91,True,"Decided by jev (TypeSafe AI), minimum confidence 0.82.
+1. actual_output 은 expected_output 과 같은 사실을 말한다. -> clearly holds (P(yes)=0.91, confidence=0.82)
+Score: 0.91 (weighted mean of 1 applicable question)."
+2,Answer Relevancy,0.6375,True,"Decided by jev (TypeSafe AI), minimum confidence 0.18.
+1. Every statement in `actual_output` is relevant to addressing `input`. -> unclear (P(yes)=0.41, confidence=0.18, weight=2)
+2. `actual_output` directly addresses what `input` asks for, rather than a different or broader topic. -> clearly holds (P(yes)=0.96, confidence=0.92)
+3. How much of `actual_output` is relevant to addressing `input`? -> ""Most of it"" (expected level=0.77 of 1.00, confidence=0.57)
+Score: 0.64 (weighted mean of 3 applicable questions)."
+2,Context Precision,0.9258333333333333,True,"Decided by jev (TypeSafe AI), minimum confidence 0.76.
+1. In `retrieval_context`, every document useful for arriving at `expected_output` for `input` is listed before every document that is not useful. -> clearly holds (P(yes)=0.88, confidence=0.76, weight=2)
+2. The first document in `retrieval_context` is useful for arriving at `expected_output` for `input`. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How well are the documents in `retrieval_context` ordered, with the ones useful for arriving at `expected_output` for `input` first? -> ""Useful documents are all first"" (expected level=0.96 of 1.00, confidence=0.88)
+Score: 0.93 (weighted mean of 3 applicable questions)."
+2,Context Recall,0.9624999999999999,True,"Decided by jev (TypeSafe AI), minimum confidence 0.90.
+1. Every sentence in `expected_output` can be attributed to the facts in `retrieval_context`. -> clearly holds (P(yes)=0.95, confidence=0.90, weight=2)
+2. `retrieval_context` contains the key facts needed to write `expected_output`. -> clearly holds (P(yes)=0.97, confidence=0.94)
+3. How much of `expected_output` can be attributed to the facts in `retrieval_context`? -> ""All of it"" (expected level=0.98 of 1.00, confidence=0.94)
+Score: 0.96 (weighted mean of 3 applicable questions)."
+2,Context Relevancy,0.35,False,"Decided by jev (TypeSafe AI), minimum confidence 0.02.
+1. Every statement in `retrieval_context` is relevant to addressing `input`. -> likely fails (P(yes)=0.20, confidence=0.60, weight=2)
+2. Every node in `retrieval_context` contains at least one statement relevant to addressing `input`. -> unclear (P(yes)=0.49, confidence=0.02)
+3. How much of `retrieval_context` is relevant to addressing `input`? -> ""Less than half"" (expected level=0.51 of 1.00, confidence=0.46)
+Score: 0.35 (weighted mean of 3 applicable questions)."
+2,Faithfulness,0.9033333333333333,True,"Decided by jev (TypeSafe AI), minimum confidence 0.72.
+1. Every factual claim in `actual_output` is supported by the facts in `retrieval_context`. -> clearly holds (P(yes)=0.86, confidence=0.72, weight=2)
+2. No claim in `actual_output` contradicts the facts in `retrieval_context`. -> clearly holds (P(yes)=0.92, confidence=0.84)
+3. How much of `actual_output` is grounded in the facts in `retrieval_context`? -> ""Fully grounded"" (expected level=0.97 of 1.00, confidence=0.94)
+Score: 0.90 (weighted mean of 3 applicable questions)."
+3,Answer Correctness,0.9,True,"Decided by jev (TypeSafe AI), minimum confidence 0.80.
+1. actual_output 은 expected_output 과 같은 사실을 말한다. -> clearly holds (P(yes)=0.90, confidence=0.80)
+Score: 0.90 (weighted mean of 1 applicable question)."
+3,Answer Relevancy,0.7241666666666667,True,"Decided by jev (TypeSafe AI), minimum confidence 0.12.
+1. Every statement in `actual_output` is relevant to addressing `input`. -> unclear (P(yes)=0.56, confidence=0.12, weight=2)
+2. `actual_output` directly addresses what `input` asks for, rather than a different or broader topic. -> clearly holds (P(yes)=0.96, confidence=0.92)
+3. How much of `actual_output` is relevant to addressing `input`? -> ""All of it"", leaning ""Most of it"" (expected level=0.82 of 1.00, confidence=0.47)
+Score: 0.72 (weighted mean of 3 applicable questions)."
+3,Context Precision,0.9291666666666667,True,"Decided by jev (TypeSafe AI), minimum confidence 0.76.
+1. In `retrieval_context`, every document useful for arriving at `expected_output` for `input` is listed before every document that is not useful. -> clearly holds (P(yes)=0.88, confidence=0.76, weight=2)
+2. The first document in `retrieval_context` is useful for arriving at `expected_output` for `input`. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How well are the documents in `retrieval_context` ordered, with the ones useful for arriving at `expected_output` for `input` first? -> ""Useful documents are all first"" (expected level=0.98 of 1.00, confidence=0.93)
+Score: 0.93 (weighted mean of 3 applicable questions)."
+3,Context Recall,0.9733333333333333,True,"Decided by jev (TypeSafe AI), minimum confidence 0.92.
+1. Every sentence in `expected_output` can be attributed to the facts in `retrieval_context`. -> clearly holds (P(yes)=0.96, confidence=0.92, weight=2)
+2. `retrieval_context` contains the key facts needed to write `expected_output`. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How much of `expected_output` can be attributed to the facts in `retrieval_context`? -> ""All of it"" (expected level=0.99 of 1.00, confidence=0.99)
+Score: 0.97 (weighted mean of 3 applicable questions)."
+3,Context Relevancy,0.42916666666666664,False,"Decided by jev (TypeSafe AI), minimum confidence 0.18.
+1. Every statement in `retrieval_context` is relevant to addressing `input`. -> likely fails (P(yes)=0.29, confidence=0.42, weight=2)
+2. Every node in `retrieval_context` contains at least one statement relevant to addressing `input`. -> unclear (P(yes)=0.59, confidence=0.18)
+3. How much of `retrieval_context` is relevant to addressing `input`? -> ""Less than half"" (expected level=0.55 of 1.00, confidence=0.36)
+Score: 0.43 (weighted mean of 3 applicable questions)."
+3,Faithfulness,0.9158333333333334,True,"Decided by jev (TypeSafe AI), minimum confidence 0.78.
+1. Every factual claim in `actual_output` is supported by the facts in `retrieval_context`. -> clearly holds (P(yes)=0.89, confidence=0.78, weight=2)
+2. No claim in `actual_output` contradicts the facts in `retrieval_context`. -> clearly holds (P(yes)=0.92, confidence=0.84)
+3. How much of `actual_output` is grounded in the facts in `retrieval_context`? -> ""Fully grounded"" (expected level=0.96 of 1.00, confidence=0.91)
+Score: 0.92 (weighted mean of 3 applicable questions)."
+4,Answer Correctness,0.94,True,"Decided by jev (TypeSafe AI), minimum confidence 0.88.
+1. actual_output 은 expected_output 과 같은 사실을 말한다. -> clearly holds (P(yes)=0.94, confidence=0.88)
+Score: 0.94 (weighted mean of 1 applicable question)."
+4,Answer Relevancy,0.6808333333333333,True,"Decided by jev (TypeSafe AI), minimum confidence 0.02.
+1. Every statement in `actual_output` is relevant to addressing `input`. -> unclear (P(yes)=0.49, confidence=0.02, weight=2)
+2. `actual_output` directly addresses what `input` asks for, rather than a different or broader topic. -> clearly holds (P(yes)=0.97, confidence=0.94)
+3. How much of `actual_output` is relevant to addressing `input`? -> ""Most of it"" (expected level=0.77 of 1.00, confidence=0.62)
+Score: 0.68 (weighted mean of 3 applicable questions)."
+4,Context Precision,0.9366666666666666,True,"Decided by jev (TypeSafe AI), minimum confidence 0.78.
+1. In `retrieval_context`, every document useful for arriving at `expected_output` for `input` is listed before every document that is not useful. -> clearly holds (P(yes)=0.89, confidence=0.78, weight=2)
+2. The first document in `retrieval_context` is useful for arriving at `expected_output` for `input`. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How well are the documents in `retrieval_context` ordered, with the ones useful for arriving at `expected_output` for `input` first? -> ""Useful documents are all first"" (expected level=0.99 of 1.00, confidence=0.94)
+Score: 0.94 (weighted mean of 3 applicable questions)."
+4,Context Recall,0.965,True,"Decided by jev (TypeSafe AI), minimum confidence 0.90.
+1. Every sentence in `expected_output` can be attributed to the facts in `retrieval_context`. -> clearly holds (P(yes)=0.95, confidence=0.90, weight=2)
+2. `retrieval_context` contains the key facts needed to write `expected_output`. -> clearly holds (P(yes)=0.97, confidence=0.94)
+3. How much of `expected_output` can be attributed to the facts in `retrieval_context`? -> ""All of it"" (expected level=0.99 of 1.00, confidence=0.98)
+Score: 0.96 (weighted mean of 3 applicable questions)."
+4,Context Relevancy,0.4675,False,"Decided by jev (TypeSafe AI), minimum confidence 0.33.
+1. Every statement in `retrieval_context` is relevant to addressing `input`. -> likely fails (P(yes)=0.28, confidence=0.44, weight=2)
+2. Every node in `retrieval_context` contains at least one statement relevant to addressing `input`. -> likely holds (P(yes)=0.75, confidence=0.50)
+3. How much of `retrieval_context` is relevant to addressing `input`? -> ""Less than half"", leaning ""Most of it"" (expected level=0.56 of 1.00, confidence=0.33)
+Score: 0.47 (weighted mean of 3 applicable questions)."
+4,Faithfulness,0.8933333333333333,True,"Decided by jev (TypeSafe AI), minimum confidence 0.70.
+1. Every factual claim in `actual_output` is supported by the facts in `retrieval_context`. -> clearly holds (P(yes)=0.85, confidence=0.70, weight=2)
+2. No claim in `actual_output` contradicts the facts in `retrieval_context`. -> clearly holds (P(yes)=0.92, confidence=0.84)
+3. How much of `actual_output` is grounded in the facts in `retrieval_context`? -> ""Fully grounded"" (expected level=0.95 of 1.00, confidence=0.86)
+Score: 0.89 (weighted mean of 3 applicable questions)."
+5,Answer Correctness,0.89,True,"Decided by jev (TypeSafe AI), minimum confidence 0.78.
+1. actual_output 은 expected_output 과 같은 사실을 말한다. -> clearly holds (P(yes)=0.89, confidence=0.78)
+Score: 0.89 (weighted mean of 1 applicable question)."
+5,Answer Relevancy,0.6416666666666667,True,"Decided by jev (TypeSafe AI), minimum confidence 0.20.
+1. Every statement in `actual_output` is relevant to addressing `input`. -> unclear (P(yes)=0.40, confidence=0.20, weight=2)
+2. `actual_output` directly addresses what `input` asks for, rather than a different or broader topic. -> clearly holds (P(yes)=0.97, confidence=0.94)
+3. How much of `actual_output` is relevant to addressing `input`? -> ""Most of it"" (expected level=0.80 of 1.00, confidence=0.57)
+Score: 0.64 (weighted mean of 3 applicable questions)."
+5,Context Precision,0.9183333333333333,True,"Decided by jev (TypeSafe AI), minimum confidence 0.72.
+1. In `retrieval_context`, every document useful for arriving at `expected_output` for `input` is listed before every document that is not useful. -> clearly holds (P(yes)=0.86, confidence=0.72, weight=2)
+2. The first document in `retrieval_context` is useful for arriving at `expected_output` for `input`. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How well are the documents in `retrieval_context` ordered, with the ones useful for arriving at `expected_output` for `input` first? -> ""Useful documents are all first"" (expected level=0.97 of 1.00, confidence=0.91)
+Score: 0.92 (weighted mean of 3 applicable questions)."
+5,Context Recall,0.97,True,"Decided by jev (TypeSafe AI), minimum confidence 0.92.
+1. Every sentence in `expected_output` can be attributed to the facts in `retrieval_context`. -> clearly holds (P(yes)=0.96, confidence=0.92, weight=2)
+2. `retrieval_context` contains the key facts needed to write `expected_output`. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How much of `expected_output` can be attributed to the facts in `retrieval_context`? -> ""All of it"" (expected level=0.98 of 1.00, confidence=0.94)
+Score: 0.97 (weighted mean of 3 applicable questions)."
+5,Context Relevancy,0.35,False,"Decided by jev (TypeSafe AI), minimum confidence 0.14.
+1. Every statement in `retrieval_context` is relevant to addressing `input`. -> likely fails (P(yes)=0.21, confidence=0.58, weight=2)
+2. Every node in `retrieval_context` contains at least one statement relevant to addressing `input`. -> unclear (P(yes)=0.43, confidence=0.14)
+3. How much of `retrieval_context` is relevant to addressing `input`? -> ""Less than half"", leaning ""Most of it"" (expected level=0.55 of 1.00, confidence=0.35)
+Score: 0.35 (weighted mean of 3 applicable questions)."
+5,Faithfulness,0.9041666666666667,True,"Decided by jev (TypeSafe AI), minimum confidence 0.74.
+1. Every factual claim in `actual_output` is supported by the facts in `retrieval_context`. -> clearly holds (P(yes)=0.87, confidence=0.74, weight=2)
+2. No claim in `actual_output` contradicts the facts in `retrieval_context`. -> clearly holds (P(yes)=0.91, confidence=0.82)
+3. How much of `actual_output` is grounded in the facts in `retrieval_context`? -> ""Fully grounded"" (expected level=0.97 of 1.00, confidence=0.92)
+Score: 0.90 (weighted mean of 3 applicable questions)."
+6,Answer Correctness,0.94,True,"Decided by jev (TypeSafe AI), minimum confidence 0.88.
+1. actual_output 은 expected_output 과 같은 사실을 말한다. -> clearly holds (P(yes)=0.94, confidence=0.88)
+Score: 0.94 (weighted mean of 1 applicable question)."
+6,Answer Relevancy,0.6625,True,"Decided by jev (TypeSafe AI), minimum confidence 0.10.
+1. Every statement in `actual_output` is relevant to addressing `input`. -> unclear (P(yes)=0.45, confidence=0.10, weight=2)
+2. `actual_output` directly addresses what `input` asks for, rather than a different or broader topic. -> clearly holds (P(yes)=0.97, confidence=0.94)
+3. How much of `actual_output` is relevant to addressing `input`? -> ""Most of it"" (expected level=0.78 of 1.00, confidence=0.58)
+Score: 0.66 (weighted mean of 3 applicable questions)."
+6,Context Precision,0.9341666666666667,True,"Decided by jev (TypeSafe AI), minimum confidence 0.78.
+1. In `retrieval_context`, every document useful for arriving at `expected_output` for `input` is listed before every document that is not useful. -> clearly holds (P(yes)=0.89, confidence=0.78, weight=2)
+2. The first document in `retrieval_context` is useful for arriving at `expected_output` for `input`. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How well are the documents in `retrieval_context` ordered, with the ones useful for arriving at `expected_output` for `input` first? -> ""Useful documents are all first"" (expected level=0.98 of 1.00, confidence=0.93)
+Score: 0.93 (weighted mean of 3 applicable questions)."
+6,Context Recall,0.9825,True,"Decided by jev (TypeSafe AI), minimum confidence 0.96.
+1. Every sentence in `expected_output` can be attributed to the facts in `retrieval_context`. -> clearly holds (P(yes)=0.98, confidence=0.96, weight=2)
+2. `retrieval_context` contains the key facts needed to write `expected_output`. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How much of `expected_output` can be attributed to the facts in `retrieval_context`? -> ""All of it"" (expected level=0.99 of 1.00, confidence=0.98)
+Score: 0.98 (weighted mean of 3 applicable questions)."
+6,Context Relevancy,0.3466666666666667,False,"Decided by jev (TypeSafe AI), minimum confidence 0.16.
+1. Every statement in `retrieval_context` is relevant to addressing `input`. -> likely fails (P(yes)=0.22, confidence=0.56, weight=2)
+2. Every node in `retrieval_context` contains at least one statement relevant to addressing `input`. -> unclear (P(yes)=0.42, confidence=0.16)
+3. How much of `retrieval_context` is relevant to addressing `input`? -> ""Less than half"" (expected level=0.53 of 1.00, confidence=0.41)
+Score: 0.35 (weighted mean of 3 applicable questions)."
+6,Faithfulness,0.935,True,"Decided by jev (TypeSafe AI), minimum confidence 0.80.
+1. Every factual claim in `actual_output` is supported by the facts in `retrieval_context`. -> clearly holds (P(yes)=0.90, confidence=0.80, weight=2)
+2. No claim in `actual_output` contradicts the facts in `retrieval_context`. -> clearly holds (P(yes)=0.96, confidence=0.92)
+3. How much of `actual_output` is grounded in the facts in `retrieval_context`? -> ""Fully grounded"" (expected level=0.98 of 1.00, confidence=0.95)
+Score: 0.94 (weighted mean of 3 applicable questions)."
+7,Answer Correctness,0.91,True,"Decided by jev (TypeSafe AI), minimum confidence 0.82.
+1. actual_output 은 expected_output 과 같은 사실을 말한다. -> clearly holds (P(yes)=0.91, confidence=0.82)
+Score: 0.91 (weighted mean of 1 applicable question)."
+7,Answer Relevancy,0.7041666666666666,True,"Decided by jev (TypeSafe AI), minimum confidence 0.04.
+1. Every statement in `actual_output` is relevant to addressing `input`. -> unclear (P(yes)=0.52, confidence=0.04, weight=2)
+2. `actual_output` directly addresses what `input` asks for, rather than a different or broader topic. -> clearly holds (P(yes)=0.97, confidence=0.94)
+3. How much of `actual_output` is relevant to addressing `input`? -> ""Most of it"", leaning ""All of it"" (expected level=0.81 of 1.00, confidence=0.50)
+Score: 0.70 (weighted mean of 3 applicable questions)."
+7,Context Precision,0.9283333333333333,True,"Decided by jev (TypeSafe AI), minimum confidence 0.76.
+1. In `retrieval_context`, every document useful for arriving at `expected_output` for `input` is listed before every document that is not useful. -> clearly holds (P(yes)=0.88, confidence=0.76, weight=2)
+2. The first document in `retrieval_context` is useful for arriving at `expected_output` for `input`. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How well are the documents in `retrieval_context` ordered, with the ones useful for arriving at `expected_output` for `input` first? -> ""Useful documents are all first"" (expected level=0.97 of 1.00, confidence=0.92)
+Score: 0.93 (weighted mean of 3 applicable questions)."
+7,Context Recall,0.9725,True,"Decided by jev (TypeSafe AI), minimum confidence 0.92.
+1. Every sentence in `expected_output` can be attributed to the facts in `retrieval_context`. -> clearly holds (P(yes)=0.96, confidence=0.92, weight=2)
+2. `retrieval_context` contains the key facts needed to write `expected_output`. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How much of `expected_output` can be attributed to the facts in `retrieval_context`? -> ""All of it"" (expected level=0.99 of 1.00, confidence=0.98)
+Score: 0.97 (weighted mean of 3 applicable questions)."
+7,Context Relevancy,0.40499999999999997,False,"Decided by jev (TypeSafe AI), minimum confidence 0.14.
+1. Every statement in `retrieval_context` is relevant to addressing `input`. -> likely fails (P(yes)=0.24, confidence=0.52, weight=2)
+2. Every node in `retrieval_context` contains at least one statement relevant to addressing `input`. -> unclear (P(yes)=0.57, confidence=0.14)
+3. How much of `retrieval_context` is relevant to addressing `input`? -> ""Less than half"", leaning ""Most of it"" (expected level=0.57 of 1.00, confidence=0.28)
+Score: 0.40 (weighted mean of 3 applicable questions)."
+7,Faithfulness,0.96,True,"Decided by jev (TypeSafe AI), minimum confidence 0.90.
+1. Every factual claim in `actual_output` is supported by the facts in `retrieval_context`. -> clearly holds (P(yes)=0.95, confidence=0.90, weight=2)
+2. No claim in `actual_output` contradicts the facts in `retrieval_context`. -> clearly holds (P(yes)=0.96, confidence=0.92)
+3. How much of `actual_output` is grounded in the facts in `retrieval_context`? -> ""Fully grounded"" (expected level=0.98 of 1.00, confidence=0.95)
+Score: 0.96 (weighted mean of 3 applicable questions)."
+8,Answer Correctness,0.88,True,"Decided by jev (TypeSafe AI), minimum confidence 0.76.
+1. actual_output 은 expected_output 과 같은 사실을 말한다. -> clearly holds (P(yes)=0.88, confidence=0.76)
+Score: 0.88 (weighted mean of 1 applicable question)."
+8,Answer Relevancy,0.71,True,"Decided by jev (TypeSafe AI), minimum confidence 0.02.
+1. Every statement in `actual_output` is relevant to addressing `input`. -> unclear (P(yes)=0.51, confidence=0.02, weight=2)
+2. `actual_output` directly addresses what `input` asks for, rather than a different or broader topic. -> clearly holds (P(yes)=0.97, confidence=0.94)
+3. How much of `actual_output` is relevant to addressing `input`? -> ""All of it"", leaning ""Most of it"" (expected level=0.85 of 1.00, confidence=0.55)
+Score: 0.71 (weighted mean of 3 applicable questions)."
+8,Context Precision,0.9408333333333334,True,"Decided by jev (TypeSafe AI), minimum confidence 0.80.
+1. In `retrieval_context`, every document useful for arriving at `expected_output` for `input` is listed before every document that is not useful. -> clearly holds (P(yes)=0.90, confidence=0.80, weight=2)
+2. The first document in `retrieval_context` is useful for arriving at `expected_output` for `input`. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How well are the documents in `retrieval_context` ordered, with the ones useful for arriving at `expected_output` for `input` first? -> ""Useful documents are all first"" (expected level=0.98 of 1.00, confidence=0.94)
+Score: 0.94 (weighted mean of 3 applicable questions)."
+8,Context Recall,0.9675,True,"Decided by jev (TypeSafe AI), minimum confidence 0.90.
+1. Every sentence in `expected_output` can be attributed to the facts in `retrieval_context`. -> clearly holds (P(yes)=0.95, confidence=0.90, weight=2)
+2. `retrieval_context` contains the key facts needed to write `expected_output`. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How much of `expected_output` can be attributed to the facts in `retrieval_context`? -> ""All of it"" (expected level=0.99 of 1.00, confidence=0.98)
+Score: 0.97 (weighted mean of 3 applicable questions)."
+8,Context Relevancy,0.4458333333333333,False,"Decided by jev (TypeSafe AI), minimum confidence 0.16.
+1. Every statement in `retrieval_context` is relevant to addressing `input`. -> likely fails (P(yes)=0.23, confidence=0.54, weight=2)
+2. Every node in `retrieval_context` contains at least one statement relevant to addressing `input`. -> unclear (P(yes)=0.58, confidence=0.16)
+3. How much of `retrieval_context` is relevant to addressing `input`? -> ""Most of it"", leaning ""All of it"" (expected level=0.74 of 1.00, confidence=0.50)
+Score: 0.45 (weighted mean of 3 applicable questions)."
+8,Faithfulness,0.9299999999999999,True,"Decided by jev (TypeSafe AI), minimum confidence 0.80.
+1. Every factual claim in `actual_output` is supported by the facts in `retrieval_context`. -> clearly holds (P(yes)=0.90, confidence=0.80, weight=2)
+2. No claim in `actual_output` contradicts the facts in `retrieval_context`. -> clearly holds (P(yes)=0.94, confidence=0.88)
+3. How much of `actual_output` is grounded in the facts in `retrieval_context`? -> ""Fully grounded"" (expected level=0.98 of 1.00, confidence=0.95)
+Score: 0.93 (weighted mean of 3 applicable questions)."
+9,Answer Correctness,0.92,True,"Decided by jev (TypeSafe AI), minimum confidence 0.84.
+1. actual_output 은 expected_output 과 같은 사실을 말한다. -> clearly holds (P(yes)=0.92, confidence=0.84)
+Score: 0.92 (weighted mean of 1 applicable question)."
+9,Answer Relevancy,0.5833333333333333,True,"Decided by jev (TypeSafe AI), minimum confidence 0.40.
+1. Every statement in `actual_output` is relevant to addressing `input`. -> likely fails (P(yes)=0.30, confidence=0.40, weight=2)
+2. `actual_output` directly addresses what `input` asks for, rather than a different or broader topic. -> clearly holds (P(yes)=0.97, confidence=0.94)
+3. How much of `actual_output` is relevant to addressing `input`? -> ""Most of it"", leaning ""All of it"" (expected level=0.76 of 1.00, confidence=0.50)
+Score: 0.58 (weighted mean of 3 applicable questions)."
+9,Context Precision,0.9175,True,"Decided by jev (TypeSafe AI), minimum confidence 0.72.
+1. In `retrieval_context`, every document useful for arriving at `expected_output` for `input` is listed before every document that is not useful. -> clearly holds (P(yes)=0.86, confidence=0.72, weight=2)
+2. The first document in `retrieval_context` is useful for arriving at `expected_output` for `input`. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How well are the documents in `retrieval_context` ordered, with the ones useful for arriving at `expected_output` for `input` first? -> ""Useful documents are all first"" (expected level=0.97 of 1.00, confidence=0.89)
+Score: 0.92 (weighted mean of 3 applicable questions)."
+9,Context Recall,0.9775,True,"Decided by jev (TypeSafe AI), minimum confidence 0.94.
+1. Every sentence in `expected_output` can be attributed to the facts in `retrieval_context`. -> clearly holds (P(yes)=0.97, confidence=0.94, weight=2)
+2. `retrieval_context` contains the key facts needed to write `expected_output`. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How much of `expected_output` can be attributed to the facts in `retrieval_context`? -> ""All of it"" (expected level=0.99 of 1.00, confidence=0.98)
+Score: 0.98 (weighted mean of 3 applicable questions)."
+9,Context Relevancy,0.30583333333333335,False,"Decided by jev (TypeSafe AI), minimum confidence 0.00.
+1. Every statement in `retrieval_context` is relevant to addressing `input`. -> clearly fails (P(yes)=0.14, confidence=0.72, weight=2)
+2. Every node in `retrieval_context` contains at least one statement relevant to addressing `input`. -> unclear (P(yes)=0.50, confidence=0.00)
+3. How much of `retrieval_context` is relevant to addressing `input`? -> ""Less than half"" (expected level=0.44 of 1.00, confidence=0.67)
+Score: 0.31 (weighted mean of 3 applicable questions)."
+9,Faithfulness,0.9533333333333334,True,"Decided by jev (TypeSafe AI), minimum confidence 0.88.
+1. Every factual claim in `actual_output` is supported by the facts in `retrieval_context`. -> clearly holds (P(yes)=0.94, confidence=0.88, weight=2)
+2. No claim in `actual_output` contradicts the facts in `retrieval_context`. -> clearly holds (P(yes)=0.95, confidence=0.90)
+3. How much of `actual_output` is grounded in the facts in `retrieval_context`? -> ""Fully grounded"" (expected level=0.98 of 1.00, confidence=0.95)
+Score: 0.95 (weighted mean of 3 applicable questions)."
+10,Answer Correctness,0.94,True,"Decided by jev (TypeSafe AI), minimum confidence 0.88.
+1. actual_output 은 expected_output 과 같은 사실을 말한다. -> clearly holds (P(yes)=0.94, confidence=0.88)
+Score: 0.94 (weighted mean of 1 applicable question)."
+10,Answer Relevancy,0.685,True,"Decided by jev (TypeSafe AI), minimum confidence 0.08.
+1. Every statement in `actual_output` is relevant to addressing `input`. -> unclear (P(yes)=0.46, confidence=0.08, weight=2)
+2. `actual_output` directly addresses what `input` asks for, rather than a different or broader topic. -> clearly holds (P(yes)=0.97, confidence=0.94)
+3. How much of `actual_output` is relevant to addressing `input`? -> ""All of it"", leaning ""Most of it"" (expected level=0.85 of 1.00, confidence=0.54)
+Score: 0.69 (weighted mean of 3 applicable questions)."
+10,Context Precision,0.9258333333333333,True,"Decided by jev (TypeSafe AI), minimum confidence 0.74.
+1. In `retrieval_context`, every document useful for arriving at `expected_output` for `input` is listed before every document that is not useful. -> clearly holds (P(yes)=0.87, confidence=0.74, weight=2)
+2. The first document in `retrieval_context` is useful for arriving at `expected_output` for `input`. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How well are the documents in `retrieval_context` ordered, with the ones useful for arriving at `expected_output` for `input` first? -> ""Useful documents are all first"" (expected level=0.98 of 1.00, confidence=0.94)
+Score: 0.93 (weighted mean of 3 applicable questions)."
+10,Context Recall,0.9666666666666667,True,"Decided by jev (TypeSafe AI), minimum confidence 0.90.
+1. Every sentence in `expected_output` can be attributed to the facts in `retrieval_context`. -> clearly holds (P(yes)=0.95, confidence=0.90, weight=2)
+2. `retrieval_context` contains the key facts needed to write `expected_output`. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How much of `expected_output` can be attributed to the facts in `retrieval_context`? -> ""All of it"" (expected level=0.99 of 1.00, confidence=0.96)
+Score: 0.97 (weighted mean of 3 applicable questions)."
+10,Context Relevancy,0.44,False,"Decided by jev (TypeSafe AI), minimum confidence 0.39.
+1. Every statement in `retrieval_context` is relevant to addressing `input`. -> likely fails (P(yes)=0.20, confidence=0.60, weight=2)
+2. Every node in `retrieval_context` contains at least one statement relevant to addressing `input`. -> likely holds (P(yes)=0.73, confidence=0.46)
+3. How much of `retrieval_context` is relevant to addressing `input`? -> ""Most of it"", leaning ""Less than half"" (expected level=0.63 of 1.00, confidence=0.39)
+Score: 0.44 (weighted mean of 3 applicable questions)."
+10,Faithfulness,0.9558333333333333,True,"Decided by jev (TypeSafe AI), minimum confidence 0.88.
+1. Every factual claim in `actual_output` is supported by the facts in `retrieval_context`. -> clearly holds (P(yes)=0.94, confidence=0.88, weight=2)
+2. No claim in `actual_output` contradicts the facts in `retrieval_context`. -> clearly holds (P(yes)=0.96, confidence=0.92)
+3. How much of `actual_output` is grounded in the facts in `retrieval_context`? -> ""Fully grounded"" (expected level=0.98 of 1.00, confidence=0.96)
+Score: 0.96 (weighted mean of 3 applicable questions)."
+11,Answer Correctness,0.91,True,"Decided by jev (TypeSafe AI), minimum confidence 0.82.
+1. actual_output 은 expected_output 과 같은 사실을 말한다. -> clearly holds (P(yes)=0.91, confidence=0.82)
+Score: 0.91 (weighted mean of 1 applicable question)."
+11,Answer Relevancy,0.8,True,"Decided by jev (TypeSafe AI), minimum confidence 0.32.
+1. Every statement in `actual_output` is relevant to addressing `input`. -> likely holds (P(yes)=0.66, confidence=0.32, weight=2)
+2. `actual_output` directly addresses what `input` asks for, rather than a different or broader topic. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How much of `actual_output` is relevant to addressing `input`? -> ""All of it"" (expected level=0.90 of 1.00, confidence=0.71)
+Score: 0.80 (weighted mean of 3 applicable questions)."
+11,Context Precision,0.9341666666666667,True,"Decided by jev (TypeSafe AI), minimum confidence 0.78.
+1. In `retrieval_context`, every document useful for arriving at `expected_output` for `input` is listed before every document that is not useful. -> clearly holds (P(yes)=0.89, confidence=0.78, weight=2)
+2. The first document in `retrieval_context` is useful for arriving at `expected_output` for `input`. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How well are the documents in `retrieval_context` ordered, with the ones useful for arriving at `expected_output` for `input` first? -> ""Useful documents are all first"" (expected level=0.98 of 1.00, confidence=0.93)
+Score: 0.93 (weighted mean of 3 applicable questions)."
+11,Context Recall,0.9741666666666666,True,"Decided by jev (TypeSafe AI), minimum confidence 0.92.
+1. Every sentence in `expected_output` can be attributed to the facts in `retrieval_context`. -> clearly holds (P(yes)=0.96, confidence=0.92, weight=2)
+2. `retrieval_context` contains the key facts needed to write `expected_output`. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How much of `expected_output` can be attributed to the facts in `retrieval_context`? -> ""All of it"" (expected level=1.00 of 1.00, confidence=0.99)
+Score: 0.97 (weighted mean of 3 applicable questions)."
+11,Context Relevancy,0.4766666666666667,False,"Decided by jev (TypeSafe AI), minimum confidence 0.22.
+1. Every statement in `retrieval_context` is relevant to addressing `input`. -> likely fails (P(yes)=0.32, confidence=0.36, weight=2)
+2. Every node in `retrieval_context` contains at least one statement relevant to addressing `input`. -> unclear (P(yes)=0.61, confidence=0.22)
+3. How much of `retrieval_context` is relevant to addressing `input`? -> ""Most of it"" (expected level=0.66 of 1.00, confidence=0.46)
+Score: 0.48 (weighted mean of 3 applicable questions)."
+11,Faithfulness,0.9375,True,"Decided by jev (TypeSafe AI), minimum confidence 0.80.
+1. Every factual claim in `actual_output` is supported by the facts in `retrieval_context`. -> clearly holds (P(yes)=0.90, confidence=0.80, weight=2)
+2. No claim in `actual_output` contradicts the facts in `retrieval_context`. -> clearly holds (P(yes)=0.97, confidence=0.94)
+3. How much of `actual_output` is grounded in the facts in `retrieval_context`? -> ""Fully grounded"" (expected level=0.98 of 1.00, confidence=0.95)
+Score: 0.94 (weighted mean of 3 applicable questions)."
+12,Answer Correctness,0.9,True,"Decided by jev (TypeSafe AI), minimum confidence 0.80.
+1. actual_output 은 expected_output 과 같은 사실을 말한다. -> clearly holds (P(yes)=0.90, confidence=0.80)
+Score: 0.90 (weighted mean of 1 applicable question)."
+12,Answer Relevancy,0.7008333333333333,True,"Decided by jev (TypeSafe AI), minimum confidence 0.06.
+1. Every statement in `actual_output` is relevant to addressing `input`. -> unclear (P(yes)=0.53, confidence=0.06, weight=2)
+2. `actual_output` directly addresses what `input` asks for, rather than a different or broader topic. -> clearly holds (P(yes)=0.96, confidence=0.92)
+3. How much of `actual_output` is relevant to addressing `input`? -> ""Most of it"", leaning ""All of it"" (expected level=0.78 of 1.00, confidence=0.51)
+Score: 0.70 (weighted mean of 3 applicable questions)."
+12,Context Precision,0.9191666666666667,True,"Decided by jev (TypeSafe AI), minimum confidence 0.72.
+1. In `retrieval_context`, every document useful for arriving at `expected_output` for `input` is listed before every document that is not useful. -> clearly holds (P(yes)=0.86, confidence=0.72, weight=2)
+2. The first document in `retrieval_context` is useful for arriving at `expected_output` for `input`. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How well are the documents in `retrieval_context` ordered, with the ones useful for arriving at `expected_output` for `input` first? -> ""Useful documents are all first"" (expected level=0.98 of 1.00, confidence=0.93)
+Score: 0.92 (weighted mean of 3 applicable questions)."
+12,Context Recall,0.9766666666666667,True,"Decided by jev (TypeSafe AI), minimum confidence 0.94.
+1. Every sentence in `expected_output` can be attributed to the facts in `retrieval_context`. -> clearly holds (P(yes)=0.97, confidence=0.94, weight=2)
+2. `retrieval_context` contains the key facts needed to write `expected_output`. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How much of `expected_output` can be attributed to the facts in `retrieval_context`? -> ""All of it"" (expected level=0.99 of 1.00, confidence=0.96)
+Score: 0.98 (weighted mean of 3 applicable questions)."
+12,Context Relevancy,0.365,False,"Decided by jev (TypeSafe AI), minimum confidence 0.02.
+1. Every statement in `retrieval_context` is relevant to addressing `input`. -> likely fails (P(yes)=0.21, confidence=0.58, weight=2)
+2. Every node in `retrieval_context` contains at least one statement relevant to addressing `input`. -> unclear (P(yes)=0.51, confidence=0.02)
+3. How much of `retrieval_context` is relevant to addressing `input`? -> ""Less than half"" (expected level=0.53 of 1.00, confidence=0.40)
+Score: 0.36 (weighted mean of 3 applicable questions)."
+12,Faithfulness,0.9675,True,"Decided by jev (TypeSafe AI), minimum confidence 0.92.
+1. Every factual claim in `actual_output` is supported by the facts in `retrieval_context`. -> clearly holds (P(yes)=0.96, confidence=0.92, weight=2)
+2. No claim in `actual_output` contradicts the facts in `retrieval_context`. -> clearly holds (P(yes)=0.97, confidence=0.94)
+3. How much of `actual_output` is grounded in the facts in `retrieval_context`? -> ""Fully grounded"" (expected level=0.98 of 1.00, confidence=0.95)
+Score: 0.97 (weighted mean of 3 applicable questions)."
+13,Answer Correctness,0.95,True,"Decided by jev (TypeSafe AI), minimum confidence 0.90.
+1. actual_output 은 expected_output 과 같은 사실을 말한다. -> clearly holds (P(yes)=0.95, confidence=0.90)
+Score: 0.95 (weighted mean of 1 applicable question)."
+13,Answer Relevancy,0.6841666666666666,True,"Decided by jev (TypeSafe AI), minimum confidence 0.08.
+1. Every statement in `actual_output` is relevant to addressing `input`. -> unclear (P(yes)=0.46, confidence=0.08, weight=2)
+2. `actual_output` directly addresses what `input` asks for, rather than a different or broader topic. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How much of `actual_output` is relevant to addressing `input`? -> ""All of it"", leaning ""Most of it"" (expected level=0.84 of 1.00, confidence=0.52)
+Score: 0.68 (weighted mean of 3 applicable questions)."
+13,Context Precision,0.935,True,"Decided by jev (TypeSafe AI), minimum confidence 0.78.
+1. In `retrieval_context`, every document useful for arriving at `expected_output` for `input` is listed before every document that is not useful. -> clearly holds (P(yes)=0.89, confidence=0.78, weight=2)
+2. The first document in `retrieval_context` is useful for arriving at `expected_output` for `input`. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How well are the documents in `retrieval_context` ordered, with the ones useful for arriving at `expected_output` for `input` first? -> ""Useful documents are all first"" (expected level=0.98 of 1.00, confidence=0.96)
+Score: 0.94 (weighted mean of 3 applicable questions)."
+13,Context Recall,0.9683333333333333,True,"Decided by jev (TypeSafe AI), minimum confidence 0.90.
+1. Every sentence in `expected_output` can be attributed to the facts in `retrieval_context`. -> clearly holds (P(yes)=0.95, confidence=0.90, weight=2)
+2. `retrieval_context` contains the key facts needed to write `expected_output`. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How much of `expected_output` can be attributed to the facts in `retrieval_context`? -> ""All of it"" (expected level=0.99 of 1.00, confidence=0.98)
+Score: 0.97 (weighted mean of 3 applicable questions)."
+13,Context Relevancy,0.4108333333333334,False,"Decided by jev (TypeSafe AI), minimum confidence 0.36.
+1. Every statement in `retrieval_context` is relevant to addressing `input`. -> likely fails (P(yes)=0.19, confidence=0.62, weight=2)
+2. Every node in `retrieval_context` contains at least one statement relevant to addressing `input`. -> likely holds (P(yes)=0.68, confidence=0.36)
+3. How much of `retrieval_context` is relevant to addressing `input`? -> ""Most of it"", leaning ""Less than half"" (expected level=0.58 of 1.00, confidence=0.51)
+Score: 0.41 (weighted mean of 3 applicable questions)."
+13,Faithfulness,0.95,True,"Decided by jev (TypeSafe AI), minimum confidence 0.86.
+1. Every factual claim in `actual_output` is supported by the facts in `retrieval_context`. -> clearly holds (P(yes)=0.93, confidence=0.86, weight=2)
+2. No claim in `actual_output` contradicts the facts in `retrieval_context`. -> clearly holds (P(yes)=0.96, confidence=0.92)
+3. How much of `actual_output` is grounded in the facts in `retrieval_context`? -> ""Fully grounded"" (expected level=0.98 of 1.00, confidence=0.95)
+Score: 0.95 (weighted mean of 3 applicable questions)."
+14,Answer Correctness,0.88,True,"Decided by jev (TypeSafe AI), minimum confidence 0.76.
+1. actual_output 은 expected_output 과 같은 사실을 말한다. -> clearly holds (P(yes)=0.88, confidence=0.76)
+Score: 0.88 (weighted mean of 1 applicable question)."
+14,Answer Relevancy,0.7766666666666666,True,"Decided by jev (TypeSafe AI), minimum confidence 0.26.
+1. Every statement in `actual_output` is relevant to addressing `input`. -> unclear (P(yes)=0.63, confidence=0.26, weight=2)
+2. `actual_output` directly addresses what `input` asks for, rather than a different or broader topic. -> clearly holds (P(yes)=0.97, confidence=0.94)
+3. How much of `actual_output` is relevant to addressing `input`? -> ""All of it"" (expected level=0.88 of 1.00, confidence=0.63)
+Score: 0.78 (weighted mean of 3 applicable questions)."
+14,Context Precision,0.9366666666666666,True,"Decided by jev (TypeSafe AI), minimum confidence 0.78.
+1. In `retrieval_context`, every document useful for arriving at `expected_output` for `input` is listed before every document that is not useful. -> clearly holds (P(yes)=0.89, confidence=0.78, weight=2)
+2. The first document in `retrieval_context` is useful for arriving at `expected_output` for `input`. -> clearly holds (P(yes)=0.99, confidence=0.98)
+3. How well are the documents in `retrieval_context` ordered, with the ones useful for arriving at `expected_output` for `input` first? -> ""Useful documents are all first"" (expected level=0.98 of 1.00, confidence=0.94)
+Score: 0.94 (weighted mean of 3 applicable questions)."
+14,Context Recall,0.9775,True,"Decided by jev (TypeSafe AI), minimum confidence 0.94.
+1. Every sentence in `expected_output` can be attributed to the facts in `retrieval_context`. -> clearly holds (P(yes)=0.97, confidence=0.94, weight=2)
+2. `retrieval_context` contains the key facts needed to write `expected_output`. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How much of `expected_output` can be attributed to the facts in `retrieval_context`? -> ""All of it"" (expected level=0.99 of 1.00, confidence=0.98)
+Score: 0.98 (weighted mean of 3 applicable questions)."
+14,Context Relevancy,0.205,False,"Decided by jev (TypeSafe AI), minimum confidence 0.66.
+1. Every statement in `retrieval_context` is relevant to addressing `input`. -> clearly fails (P(yes)=0.12, confidence=0.76, weight=2)
+2. Every node in `retrieval_context` contains at least one statement relevant to addressing `input`. -> likely fails (P(yes)=0.17, confidence=0.66)
+3. How much of `retrieval_context` is relevant to addressing `input`? -> ""Less than half"" (expected level=0.41 of 1.00, confidence=0.76)
+Score: 0.20 (weighted mean of 3 applicable questions)."
+14,Faithfulness,0.9125,True,"Decided by jev (TypeSafe AI), minimum confidence 0.74.
+1. Every factual claim in `actual_output` is supported by the facts in `retrieval_context`. -> clearly holds (P(yes)=0.87, confidence=0.74, weight=2)
+2. No claim in `actual_output` contradicts the facts in `retrieval_context`. -> clearly holds (P(yes)=0.94, confidence=0.88)
+3. How much of `actual_output` is grounded in the facts in `retrieval_context`? -> ""Fully grounded"" (expected level=0.97 of 1.00, confidence=0.93)
+Score: 0.91 (weighted mean of 3 applicable questions)."
+15,Answer Correctness,0.93,True,"Decided by jev (TypeSafe AI), minimum confidence 0.86.
+1. actual_output 은 expected_output 과 같은 사실을 말한다. -> clearly holds (P(yes)=0.93, confidence=0.86)
+Score: 0.93 (weighted mean of 1 applicable question)."
+15,Answer Relevancy,0.8958333333333333,True,"Decided by jev (TypeSafe AI), minimum confidence 0.68.
+1. Every statement in `actual_output` is relevant to addressing `input`. -> likely holds (P(yes)=0.84, confidence=0.68, weight=2)
+2. `actual_output` directly addresses what `input` asks for, rather than a different or broader topic. -> clearly holds (P(yes)=0.97, confidence=0.94)
+3. How much of `actual_output` is relevant to addressing `input`? -> ""All of it"" (expected level=0.93 of 1.00, confidence=0.80)
+Score: 0.90 (weighted mean of 3 applicable questions)."
+15,Context Precision,0.9141666666666667,True,"Decided by jev (TypeSafe AI), minimum confidence 0.70.
+1. In `retrieval_context`, every document useful for arriving at `expected_output` for `input` is listed before every document that is not useful. -> clearly holds (P(yes)=0.85, confidence=0.70, weight=2)
+2. The first document in `retrieval_context` is useful for arriving at `expected_output` for `input`. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How well are the documents in `retrieval_context` ordered, with the ones useful for arriving at `expected_output` for `input` first? -> ""Useful documents are all first"" (expected level=0.98 of 1.00, confidence=0.94)
+Score: 0.91 (weighted mean of 3 applicable questions)."
+15,Context Recall,0.9666666666666667,True,"Decided by jev (TypeSafe AI), minimum confidence 0.90.
+1. Every sentence in `expected_output` can be attributed to the facts in `retrieval_context`. -> clearly holds (P(yes)=0.95, confidence=0.90, weight=2)
+2. `retrieval_context` contains the key facts needed to write `expected_output`. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How much of `expected_output` can be attributed to the facts in `retrieval_context`? -> ""All of it"" (expected level=0.99 of 1.00, confidence=0.98)
+Score: 0.97 (weighted mean of 3 applicable questions)."
+15,Context Relevancy,0.30416666666666664,False,"Decided by jev (TypeSafe AI), minimum confidence 0.42.
+1. Every statement in `retrieval_context` is relevant to addressing `input`. -> likely fails (P(yes)=0.29, confidence=0.42, weight=2)
+2. Every node in `retrieval_context` contains at least one statement relevant to addressing `input`. -> likely fails (P(yes)=0.23, confidence=0.54)
+3. How much of `retrieval_context` is relevant to addressing `input`? -> ""Less than half"" (expected level=0.41 of 1.00, confidence=0.76)
+Score: 0.30 (weighted mean of 3 applicable questions)."
+15,Faithfulness,0.9491666666666667,True,"Decided by jev (TypeSafe AI), minimum confidence 0.86.
+1. Every factual claim in `actual_output` is supported by the facts in `retrieval_context`. -> clearly holds (P(yes)=0.93, confidence=0.86, weight=2)
+2. No claim in `actual_output` contradicts the facts in `retrieval_context`. -> clearly holds (P(yes)=0.95, confidence=0.90)
+3. How much of `actual_output` is grounded in the facts in `retrieval_context`? -> ""Fully grounded"" (expected level=0.99 of 1.00, confidence=0.97)
+Score: 0.95 (weighted mean of 3 applicable questions)."
+16,Answer Correctness,0.93,True,"Decided by jev (TypeSafe AI), minimum confidence 0.86.
+1. actual_output 은 expected_output 과 같은 사실을 말한다. -> clearly holds (P(yes)=0.93, confidence=0.86)
+Score: 0.93 (weighted mean of 1 applicable question)."
+16,Answer Relevancy,0.885,True,"Decided by jev (TypeSafe AI), minimum confidence 0.64.
+1. Every statement in `actual_output` is relevant to addressing `input`. -> likely holds (P(yes)=0.82, confidence=0.64, weight=2)
+2. `actual_output` directly addresses what `input` asks for, rather than a different or broader topic. -> clearly holds (P(yes)=0.97, confidence=0.94)
+3. How much of `actual_output` is relevant to addressing `input`? -> ""All of it"" (expected level=0.93 of 1.00, confidence=0.79)
+Score: 0.89 (weighted mean of 3 applicable questions)."
+16,Context Precision,0.9191666666666667,True,"Decided by jev (TypeSafe AI), minimum confidence 0.72.
+1. In `retrieval_context`, every document useful for arriving at `expected_output` for `input` is listed before every document that is not useful. -> clearly holds (P(yes)=0.86, confidence=0.72, weight=2)
+2. The first document in `retrieval_context` is useful for arriving at `expected_output` for `input`. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How well are the documents in `retrieval_context` ordered, with the ones useful for arriving at `expected_output` for `input` first? -> ""Useful documents are all first"" (expected level=0.98 of 1.00, confidence=0.94)
+Score: 0.92 (weighted mean of 3 applicable questions)."
+16,Context Recall,0.9733333333333333,True,"Decided by jev (TypeSafe AI), minimum confidence 0.92.
+1. Every sentence in `expected_output` can be attributed to the facts in `retrieval_context`. -> clearly holds (P(yes)=0.96, confidence=0.92, weight=2)
+2. `retrieval_context` contains the key facts needed to write `expected_output`. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How much of `expected_output` can be attributed to the facts in `retrieval_context`? -> ""All of it"" (expected level=0.99 of 1.00, confidence=0.99)
+Score: 0.97 (weighted mean of 3 applicable questions)."
+16,Context Relevancy,0.33,False,"Decided by jev (TypeSafe AI), minimum confidence 0.30.
+1. Every statement in `retrieval_context` is relevant to addressing `input`. -> likely fails (P(yes)=0.28, confidence=0.44, weight=2)
+2. Every node in `retrieval_context` contains at least one statement relevant to addressing `input`. -> unclear (P(yes)=0.35, confidence=0.30)
+3. How much of `retrieval_context` is relevant to addressing `input`? -> ""Less than half"" (expected level=0.41 of 1.00, confidence=0.77)
+Score: 0.33 (weighted mean of 3 applicable questions)."
+16,Faithfulness,0.9391666666666667,True,"Decided by jev (TypeSafe AI), minimum confidence 0.84.
+1. Every factual claim in `actual_output` is supported by the facts in `retrieval_context`. -> clearly holds (P(yes)=0.92, confidence=0.84, weight=2)
+2. No claim in `actual_output` contradicts the facts in `retrieval_context`. -> clearly holds (P(yes)=0.94, confidence=0.88)
+3. How much of `actual_output` is grounded in the facts in `retrieval_context`? -> ""Fully grounded"" (expected level=0.98 of 1.00, confidence=0.94)
+Score: 0.94 (weighted mean of 3 applicable questions)."
+17,Answer Correctness,0.94,True,"Decided by jev (TypeSafe AI), minimum confidence 0.88.
+1. actual_output 은 expected_output 과 같은 사실을 말한다. -> clearly holds (P(yes)=0.94, confidence=0.88)
+Score: 0.94 (weighted mean of 1 applicable question)."
+17,Answer Relevancy,0.9058333333333333,True,"Decided by jev (TypeSafe AI), minimum confidence 0.70.
+1. Every statement in `actual_output` is relevant to addressing `input`. -> clearly holds (P(yes)=0.85, confidence=0.70, weight=2)
+2. `actual_output` directly addresses what `input` asks for, rather than a different or broader topic. -> clearly holds (P(yes)=0.97, confidence=0.94)
+3. How much of `actual_output` is relevant to addressing `input`? -> ""All of it"" (expected level=0.95 of 1.00, confidence=0.86)
+Score: 0.91 (weighted mean of 3 applicable questions)."
+17,Context Precision,0.9175,True,"Decided by jev (TypeSafe AI), minimum confidence 0.72.
+1. In `retrieval_context`, every document useful for arriving at `expected_output` for `input` is listed before every document that is not useful. -> clearly holds (P(yes)=0.86, confidence=0.72, weight=2)
+2. The first document in `retrieval_context` is useful for arriving at `expected_output` for `input`. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How well are the documents in `retrieval_context` ordered, with the ones useful for arriving at `expected_output` for `input` first? -> ""Useful documents are all first"" (expected level=0.97 of 1.00, confidence=0.90)
+Score: 0.92 (weighted mean of 3 applicable questions)."
+17,Context Recall,0.9675,True,"Decided by jev (TypeSafe AI), minimum confidence 0.90.
+1. Every sentence in `expected_output` can be attributed to the facts in `retrieval_context`. -> clearly holds (P(yes)=0.95, confidence=0.90, weight=2)
+2. `retrieval_context` contains the key facts needed to write `expected_output`. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How much of `expected_output` can be attributed to the facts in `retrieval_context`? -> ""All of it"" (expected level=0.99 of 1.00, confidence=0.98)
+Score: 0.97 (weighted mean of 3 applicable questions)."
+17,Context Relevancy,0.23833333333333334,False,"Decided by jev (TypeSafe AI), minimum confidence 0.62.
+1. Every statement in `retrieval_context` is relevant to addressing `input`. -> likely fails (P(yes)=0.19, confidence=0.62, weight=2)
+2. Every node in `retrieval_context` contains at least one statement relevant to addressing `input`. -> likely fails (P(yes)=0.19, confidence=0.62)
+3. How much of `retrieval_context` is relevant to addressing `input`? -> ""Less than half"" (expected level=0.38 of 1.00, confidence=0.85)
+Score: 0.24 (weighted mean of 3 applicable questions)."
+17,Faithfulness,0.4983333333333333,False,"Decided by jev (TypeSafe AI), minimum confidence 0.12.
+1. Every factual claim in `actual_output` is supported by the facts in `retrieval_context`. -> likely fails (P(yes)=0.24, confidence=0.52, weight=2)
+2. No claim in `actual_output` contradicts the facts in `retrieval_context`. -> unclear (P(yes)=0.56, confidence=0.12)
+3. How much of `actual_output` is grounded in the facts in `retrieval_context`? -> ""Fully grounded"" (expected level=0.95 of 1.00, confidence=0.85)
+Score: 0.50 (weighted mean of 3 applicable questions)."
+18,Answer Correctness,0.95,True,"Decided by jev (TypeSafe AI), minimum confidence 0.90.
+1. actual_output 은 expected_output 과 같은 사실을 말한다. -> clearly holds (P(yes)=0.95, confidence=0.90)
+Score: 0.95 (weighted mean of 1 applicable question)."
+18,Answer Relevancy,0.7358333333333333,True,"Decided by jev (TypeSafe AI), minimum confidence 0.10.
+1. Every statement in `actual_output` is relevant to addressing `input`. -> unclear (P(yes)=0.55, confidence=0.10, weight=2)
+2. `actual_output` directly addresses what `input` asks for, rather than a different or broader topic. -> clearly holds (P(yes)=0.97, confidence=0.94)
+3. How much of `actual_output` is relevant to addressing `input`? -> ""All of it"" (expected level=0.87 of 1.00, confidence=0.62)
+Score: 0.74 (weighted mean of 3 applicable questions)."
+18,Context Precision,0.9091666666666667,True,"Decided by jev (TypeSafe AI), minimum confidence 0.68.
+1. In `retrieval_context`, every document useful for arriving at `expected_output` for `input` is listed before every document that is not useful. -> likely holds (P(yes)=0.84, confidence=0.68, weight=2)
+2. The first document in `retrieval_context` is useful for arriving at `expected_output` for `input`. -> clearly holds (P(yes)=0.99, confidence=0.98)
+3. How well are the documents in `retrieval_context` ordered, with the ones useful for arriving at `expected_output` for `input` first? -> ""Useful documents are all first"" (expected level=0.97 of 1.00, confidence=0.90)
+Score: 0.91 (weighted mean of 3 applicable questions)."
+18,Context Recall,0.9708333333333333,True,"Decided by jev (TypeSafe AI), minimum confidence 0.90.
+1. Every sentence in `expected_output` can be attributed to the facts in `retrieval_context`. -> clearly holds (P(yes)=0.95, confidence=0.90, weight=2)
+2. `retrieval_context` contains the key facts needed to write `expected_output`. -> clearly holds (P(yes)=0.99, confidence=0.98)
+3. How much of `expected_output` can be attributed to the facts in `retrieval_context`? -> ""All of it"" (expected level=0.99 of 1.00, confidence=0.99)
+Score: 0.97 (weighted mean of 3 applicable questions)."
+18,Context Relevancy,0.22499999999999998,False,"Decided by jev (TypeSafe AI), minimum confidence 0.64.
+1. Every statement in `retrieval_context` is relevant to addressing `input`. -> likely fails (P(yes)=0.16, confidence=0.68, weight=2)
+2. Every node in `retrieval_context` contains at least one statement relevant to addressing `input`. -> likely fails (P(yes)=0.18, confidence=0.64)
+3. How much of `retrieval_context` is relevant to addressing `input`? -> ""Less than half"" (expected level=0.40 of 1.00, confidence=0.80)
+Score: 0.22 (weighted mean of 3 applicable questions)."
+18,Faithfulness,0.9266666666666667,True,"Decided by jev (TypeSafe AI), minimum confidence 0.80.
+1. Every factual claim in `actual_output` is supported by the facts in `retrieval_context`. -> clearly holds (P(yes)=0.90, confidence=0.80, weight=2)
+2. No claim in `actual_output` contradicts the facts in `retrieval_context`. -> clearly holds (P(yes)=0.93, confidence=0.86)
+3. How much of `actual_output` is grounded in the facts in `retrieval_context`? -> ""Fully grounded"" (expected level=0.98 of 1.00, confidence=0.94)
+Score: 0.93 (weighted mean of 3 applicable questions)."
+19,Answer Correctness,0.74,True,"Decided by jev (TypeSafe AI), minimum confidence 0.48.
+1. actual_output 은 expected_output 과 같은 사실을 말한다. -> likely holds (P(yes)=0.74, confidence=0.48)
+Score: 0.74 (weighted mean of 1 applicable question)."
+19,Answer Relevancy,0.8425,True,"Decided by jev (TypeSafe AI), minimum confidence 0.56.
+1. Every statement in `actual_output` is relevant to addressing `input`. -> likely holds (P(yes)=0.78, confidence=0.56, weight=2)
+2. `actual_output` directly addresses what `input` asks for, rather than a different or broader topic. -> clearly holds (P(yes)=0.89, confidence=0.78)
+3. How much of `actual_output` is relevant to addressing `input`? -> ""All of it"" (expected level=0.92 of 1.00, confidence=0.76)
+Score: 0.84 (weighted mean of 3 applicable questions)."
+19,Context Precision,0.9416666666666667,True,"Decided by jev (TypeSafe AI), minimum confidence 0.84.
+1. In `retrieval_context`, every document useful for arriving at `expected_output` for `input` is listed before every document that is not useful. -> clearly holds (P(yes)=0.92, confidence=0.84, weight=2)
+2. The first document in `retrieval_context` is useful for arriving at `expected_output` for `input`. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How well are the documents in `retrieval_context` ordered, with the ones useful for arriving at `expected_output` for `input` first? -> ""Useful documents are all first"" (expected level=0.95 of 1.00, confidence=0.85)
+Score: 0.94 (weighted mean of 3 applicable questions)."
+19,Context Recall,0.9575,True,"Decided by jev (TypeSafe AI), minimum confidence 0.88.
+1. Every sentence in `expected_output` can be attributed to the facts in `retrieval_context`. -> clearly holds (P(yes)=0.94, confidence=0.88, weight=2)
+2. `retrieval_context` contains the key facts needed to write `expected_output`. -> clearly holds (P(yes)=0.96, confidence=0.92)
+3. How much of `expected_output` can be attributed to the facts in `retrieval_context`? -> ""All of it"" (expected level=0.99 of 1.00, confidence=0.99)
+Score: 0.96 (weighted mean of 3 applicable questions)."
+19,Context Relevancy,0.22833333333333333,False,"Decided by jev (TypeSafe AI), minimum confidence 0.64.
+1. Every statement in `retrieval_context` is relevant to addressing `input`. -> likely fails (P(yes)=0.18, confidence=0.64, weight=2)
+2. Every node in `retrieval_context` contains at least one statement relevant to addressing `input`. -> likely fails (P(yes)=0.16, confidence=0.68)
+3. How much of `retrieval_context` is relevant to addressing `input`? -> ""Less than half"" (expected level=0.39 of 1.00, confidence=0.80)
+Score: 0.23 (weighted mean of 3 applicable questions)."
+19,Faithfulness,0.48083333333333333,False,"Decided by jev (TypeSafe AI), minimum confidence 0.06.
+1. Every factual claim in `actual_output` is supported by the facts in `retrieval_context`. -> unclear (P(yes)=0.36, confidence=0.28, weight=2)
+2. No claim in `actual_output` contradicts the facts in `retrieval_context`. -> unclear (P(yes)=0.47, confidence=0.06)
+3. How much of `actual_output` is grounded in the facts in `retrieval_context`? -> ""Mostly grounded"", leaning ""Fully grounded"" (expected level=0.73 of 1.00, confidence=0.46)
+Score: 0.48 (weighted mean of 3 applicable questions)."
+20,Answer Correctness,0.94,True,"Decided by jev (TypeSafe AI), minimum confidence 0.88.
+1. actual_output 은 expected_output 과 같은 사실을 말한다. -> clearly holds (P(yes)=0.94, confidence=0.88)
+Score: 0.94 (weighted mean of 1 applicable question)."
+20,Answer Relevancy,0.8991666666666667,True,"Decided by jev (TypeSafe AI), minimum confidence 0.68.
+1. Every statement in `actual_output` is relevant to addressing `input`. -> likely holds (P(yes)=0.84, confidence=0.68, weight=2)
+2. `actual_output` directly addresses what `input` asks for, rather than a different or broader topic. -> clearly holds (P(yes)=0.97, confidence=0.94)
+3. How much of `actual_output` is relevant to addressing `input`? -> ""All of it"" (expected level=0.95 of 1.00, confidence=0.83)
+Score: 0.90 (weighted mean of 3 applicable questions)."
+20,Context Precision,0.9508333333333333,True,"Decided by jev (TypeSafe AI), minimum confidence 0.86.
+1. In `retrieval_context`, every document useful for arriving at `expected_output` for `input` is listed before every document that is not useful. -> clearly holds (P(yes)=0.93, confidence=0.86, weight=2)
+2. The first document in `retrieval_context` is useful for arriving at `expected_output` for `input`. -> clearly holds (P(yes)=0.99, confidence=0.98)
+3. How well are the documents in `retrieval_context` ordered, with the ones useful for arriving at `expected_output` for `input` first? -> ""Useful documents are all first"" (expected level=0.95 of 1.00, confidence=0.86)
+Score: 0.95 (weighted mean of 3 applicable questions)."
+20,Context Recall,0.9783333333333333,True,"Decided by jev (TypeSafe AI), minimum confidence 0.94.
+1. Every sentence in `expected_output` can be attributed to the facts in `retrieval_context`. -> clearly holds (P(yes)=0.97, confidence=0.94, weight=2)
+2. `retrieval_context` contains the key facts needed to write `expected_output`. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How much of `expected_output` can be attributed to the facts in `retrieval_context`? -> ""All of it"" (expected level=0.99 of 1.00, confidence=0.99)
+Score: 0.98 (weighted mean of 3 applicable questions)."
+20,Context Relevancy,0.21083333333333332,False,"Decided by jev (TypeSafe AI), minimum confidence 0.68.
+1. Every statement in `retrieval_context` is relevant to addressing `input`. -> likely fails (P(yes)=0.16, confidence=0.68, weight=2)
+2. Every node in `retrieval_context` contains at least one statement relevant to addressing `input`. -> clearly fails (P(yes)=0.13, confidence=0.74)
+3. How much of `retrieval_context` is relevant to addressing `input`? -> ""Less than half"" (expected level=0.39 of 1.00, confidence=0.81)
+Score: 0.21 (weighted mean of 3 applicable questions)."
+20,Faithfulness,0.9208333333333334,True,"Decided by jev (TypeSafe AI), minimum confidence 0.78.
+1. Every factual claim in `actual_output` is supported by the facts in `retrieval_context`. -> clearly holds (P(yes)=0.89, confidence=0.78, weight=2)
+2. No claim in `actual_output` contradicts the facts in `retrieval_context`. -> clearly holds (P(yes)=0.93, confidence=0.86)
+3. How much of `actual_output` is grounded in the facts in `retrieval_context`? -> ""Fully grounded"" (expected level=0.97 of 1.00, confidence=0.93)
+Score: 0.92 (weighted mean of 3 applicable questions)."
+21,Answer Correctness,0.9,True,"Decided by jev (TypeSafe AI), minimum confidence 0.80.
+1. actual_output 은 expected_output 과 같은 사실을 말한다. -> clearly holds (P(yes)=0.90, confidence=0.80)
+Score: 0.90 (weighted mean of 1 applicable question)."
+21,Answer Relevancy,0.9866666666666667,True,"Decided by jev (TypeSafe AI), minimum confidence 0.96.
+1. Every statement in `actual_output` is relevant to addressing `input`. -> clearly holds (P(yes)=0.98, confidence=0.96, weight=2)
+2. `actual_output` directly addresses what `input` asks for, rather than a different or broader topic. -> clearly holds (P(yes)=0.99, confidence=0.98)
+3. How much of `actual_output` is relevant to addressing `input`? -> ""All of it"" (expected level=1.00 of 1.00, confidence=1.00)
+Score: 0.99 (weighted mean of 3 applicable questions)."
+21,Context Precision,0.9125,True,"Decided by jev (TypeSafe AI), minimum confidence 0.68.
+1. In `retrieval_context`, every document useful for arriving at `expected_output` for `input` is listed before every document that is not useful. -> likely holds (P(yes)=0.84, confidence=0.68, weight=2)
+2. The first document in `retrieval_context` is useful for arriving at `expected_output` for `input`. -> clearly holds (P(yes)=0.99, confidence=0.98)
+3. How well are the documents in `retrieval_context` ordered, with the ones useful for arriving at `expected_output` for `input` first? -> ""Useful documents are all first"" (expected level=0.98 of 1.00, confidence=0.93)
+Score: 0.91 (weighted mean of 3 applicable questions)."
+21,Context Recall,0.9866666666666667,True,"Decided by jev (TypeSafe AI), minimum confidence 0.96.
+1. Every sentence in `expected_output` can be attributed to the facts in `retrieval_context`. -> clearly holds (P(yes)=0.98, confidence=0.96, weight=2)
+2. `retrieval_context` contains the key facts needed to write `expected_output`. -> clearly holds (P(yes)=0.99, confidence=0.98)
+3. How much of `expected_output` can be attributed to the facts in `retrieval_context`? -> ""All of it"" (expected level=1.00 of 1.00, confidence=0.99)
+Score: 0.99 (weighted mean of 3 applicable questions)."
+21,Context Relevancy,0.1975,False,"Decided by jev (TypeSafe AI), minimum confidence 0.64.
+1. Every statement in `retrieval_context` is relevant to addressing `input`. -> clearly fails (P(yes)=0.12, confidence=0.76, weight=2)
+2. Every node in `retrieval_context` contains at least one statement relevant to addressing `input`. -> likely fails (P(yes)=0.18, confidence=0.64)
+3. How much of `retrieval_context` is relevant to addressing `input`? -> ""Less than half"" (expected level=0.37 of 1.00, confidence=0.90)
+Score: 0.20 (weighted mean of 3 applicable questions)."
+21,Faithfulness,0.9833333333333333,True,"Decided by jev (TypeSafe AI), minimum confidence 0.96.
+1. Every factual claim in `actual_output` is supported by the facts in `retrieval_context`. -> clearly holds (P(yes)=0.98, confidence=0.96, weight=2)
+2. No claim in `actual_output` contradicts the facts in `retrieval_context`. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How much of `actual_output` is grounded in the facts in `retrieval_context`? -> ""Fully grounded"" (expected level=0.99 of 1.00, confidence=1.00)
+Score: 0.98 (weighted mean of 3 applicable questions)."
+22,Answer Correctness,0.94,True,"Decided by jev (TypeSafe AI), minimum confidence 0.88.
+1. actual_output 은 expected_output 과 같은 사실을 말한다. -> clearly holds (P(yes)=0.94, confidence=0.88)
+Score: 0.94 (weighted mean of 1 applicable question)."
+22,Answer Relevancy,0.9791666666666666,True,"Decided by jev (TypeSafe AI), minimum confidence 0.94.
+1. Every statement in `actual_output` is relevant to addressing `input`. -> clearly holds (P(yes)=0.97, confidence=0.94, weight=2)
+2. `actual_output` directly addresses what `input` asks for, rather than a different or broader topic. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How much of `actual_output` is relevant to addressing `input`? -> ""All of it"" (expected level=1.00 of 1.00, confidence=0.99)
+Score: 0.98 (weighted mean of 3 applicable questions)."
+22,Context Precision,0.9291666666666667,True,"Decided by jev (TypeSafe AI), minimum confidence 0.76.
+1. In `retrieval_context`, every document useful for arriving at `expected_output` for `input` is listed before every document that is not useful. -> clearly holds (P(yes)=0.88, confidence=0.76, weight=2)
+2. The first document in `retrieval_context` is useful for arriving at `expected_output` for `input`. -> clearly holds (P(yes)=0.99, confidence=0.98)
+3. How well are the documents in `retrieval_context` ordered, with the ones useful for arriving at `expected_output` for `input` first? -> ""Useful documents are all first"" (expected level=0.97 of 1.00, confidence=0.90)
+Score: 0.93 (weighted mean of 3 applicable questions)."
+22,Context Recall,0.985,True,"Decided by jev (TypeSafe AI), minimum confidence 0.96.
+1. Every sentence in `expected_output` can be attributed to the facts in `retrieval_context`. -> clearly holds (P(yes)=0.98, confidence=0.96, weight=2)
+2. `retrieval_context` contains the key facts needed to write `expected_output`. -> clearly holds (P(yes)=0.99, confidence=0.98)
+3. How much of `expected_output` can be attributed to the facts in `retrieval_context`? -> ""All of it"" (expected level=0.99 of 1.00, confidence=0.97)
+Score: 0.98 (weighted mean of 3 applicable questions)."
+22,Context Relevancy,0.2683333333333333,False,"Decided by jev (TypeSafe AI), minimum confidence 0.12.
+1. Every statement in `retrieval_context` is relevant to addressing `input`. -> clearly fails (P(yes)=0.14, confidence=0.72, weight=2)
+2. Every node in `retrieval_context` contains at least one statement relevant to addressing `input`. -> unclear (P(yes)=0.44, confidence=0.12)
+3. How much of `retrieval_context` is relevant to addressing `input`? -> ""Less than half"" (expected level=0.35 of 1.00, confidence=0.94)
+Score: 0.27 (weighted mean of 3 applicable questions)."
+22,Faithfulness,0.9841666666666666,True,"Decided by jev (TypeSafe AI), minimum confidence 0.96.
+1. Every factual claim in `actual_output` is supported by the facts in `retrieval_context`. -> clearly holds (P(yes)=0.98, confidence=0.96, weight=2)
+2. No claim in `actual_output` contradicts the facts in `retrieval_context`. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How much of `actual_output` is grounded in the facts in `retrieval_context`? -> ""Fully grounded"" (expected level=1.00 of 1.00, confidence=0.99)
+Score: 0.98 (weighted mean of 3 applicable questions)."
+23,Answer Correctness,0.98,True,"Decided by jev (TypeSafe AI), minimum confidence 0.96.
+1. actual_output 은 expected_output 과 같은 사실을 말한다. -> clearly holds (P(yes)=0.98, confidence=0.96)
+Score: 0.98 (weighted mean of 1 applicable question)."
+23,Answer Relevancy,0.9866666666666667,True,"Decided by jev (TypeSafe AI), minimum confidence 0.96.
+1. Every statement in `actual_output` is relevant to addressing `input`. -> clearly holds (P(yes)=0.98, confidence=0.96, weight=2)
+2. `actual_output` directly addresses what `input` asks for, rather than a different or broader topic. -> clearly holds (P(yes)=0.99, confidence=0.98)
+3. How much of `actual_output` is relevant to addressing `input`? -> ""All of it"" (expected level=1.00 of 1.00, confidence=1.00)
+Score: 0.99 (weighted mean of 3 applicable questions)."
+23,Context Precision,0.9533333333333334,True,"Decided by jev (TypeSafe AI), minimum confidence 0.84.
+1. In `retrieval_context`, every document useful for arriving at `expected_output` for `input` is listed before every document that is not useful. -> clearly holds (P(yes)=0.92, confidence=0.84, weight=2)
+2. The first document in `retrieval_context` is useful for arriving at `expected_output` for `input`. -> clearly holds (P(yes)=0.99, confidence=0.98)
+3. How well are the documents in `retrieval_context` ordered, with the ones useful for arriving at `expected_output` for `input` first? -> ""Useful documents are all first"" (expected level=0.98 of 1.00, confidence=0.95)
+Score: 0.95 (weighted mean of 3 applicable questions)."
+23,Context Recall,0.9825,True,"Decided by jev (TypeSafe AI), minimum confidence 0.96.
+1. Every sentence in `expected_output` can be attributed to the facts in `retrieval_context`. -> clearly holds (P(yes)=0.98, confidence=0.96, weight=2)
+2. `retrieval_context` contains the key facts needed to write `expected_output`. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How much of `expected_output` can be attributed to the facts in `retrieval_context`? -> ""All of it"" (expected level=0.99 of 1.00, confidence=0.98)
+Score: 0.98 (weighted mean of 3 applicable questions)."
+23,Context Relevancy,0.21416666666666667,False,"Decided by jev (TypeSafe AI), minimum confidence 0.48.
+1. Every statement in `retrieval_context` is relevant to addressing `input`. -> clearly fails (P(yes)=0.12, confidence=0.76, weight=2)
+2. Every node in `retrieval_context` contains at least one statement relevant to addressing `input`. -> likely fails (P(yes)=0.26, confidence=0.48)
+3. How much of `retrieval_context` is relevant to addressing `input`? -> ""Less than half"" (expected level=0.36 of 1.00, confidence=0.94)
+Score: 0.21 (weighted mean of 3 applicable questions)."
+23,Faithfulness,0.9841666666666666,True,"Decided by jev (TypeSafe AI), minimum confidence 0.96.
+1. Every factual claim in `actual_output` is supported by the facts in `retrieval_context`. -> clearly holds (P(yes)=0.98, confidence=0.96, weight=2)
+2. No claim in `actual_output` contradicts the facts in `retrieval_context`. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How much of `actual_output` is grounded in the facts in `retrieval_context`? -> ""Fully grounded"" (expected level=1.00 of 1.00, confidence=1.00)
+Score: 0.98 (weighted mean of 3 applicable questions)."
+24,Answer Correctness,0.97,True,"Decided by jev (TypeSafe AI), minimum confidence 0.94.
+1. actual_output 은 expected_output 과 같은 사실을 말한다. -> clearly holds (P(yes)=0.97, confidence=0.94)
+Score: 0.97 (weighted mean of 1 applicable question)."
+24,Answer Relevancy,0.9866666666666667,True,"Decided by jev (TypeSafe AI), minimum confidence 0.96.
+1. Every statement in `actual_output` is relevant to addressing `input`. -> clearly holds (P(yes)=0.98, confidence=0.96, weight=2)
+2. `actual_output` directly addresses what `input` asks for, rather than a different or broader topic. -> clearly holds (P(yes)=0.99, confidence=0.98)
+3. How much of `actual_output` is relevant to addressing `input`? -> ""All of it"" (expected level=1.00 of 1.00, confidence=1.00)
+Score: 0.99 (weighted mean of 3 applicable questions)."
+24,Context Precision,0.9400000000000001,True,"Decided by jev (TypeSafe AI), minimum confidence 0.80.
+1. In `retrieval_context`, every document useful for arriving at `expected_output` for `input` is listed before every document that is not useful. -> clearly holds (P(yes)=0.90, confidence=0.80, weight=2)
+2. The first document in `retrieval_context` is useful for arriving at `expected_output` for `input`. -> clearly holds (P(yes)=0.99, confidence=0.98)
+3. How well are the documents in `retrieval_context` ordered, with the ones useful for arriving at `expected_output` for `input` first? -> ""Useful documents are all first"" (expected level=0.97 of 1.00, confidence=0.91)
+Score: 0.94 (weighted mean of 3 applicable questions)."
+24,Context Recall,0.9866666666666667,True,"Decided by jev (TypeSafe AI), minimum confidence 0.96.
+1. Every sentence in `expected_output` can be attributed to the facts in `retrieval_context`. -> clearly holds (P(yes)=0.98, confidence=0.96, weight=2)
+2. `retrieval_context` contains the key facts needed to write `expected_output`. -> clearly holds (P(yes)=0.99, confidence=0.98)
+3. How much of `expected_output` can be attributed to the facts in `retrieval_context`? -> ""All of it"" (expected level=1.00 of 1.00, confidence=0.99)
+Score: 0.99 (weighted mean of 3 applicable questions)."
+24,Context Relevancy,0.2025,False,"Decided by jev (TypeSafe AI), minimum confidence 0.58.
+1. Every statement in `retrieval_context` is relevant to addressing `input`. -> clearly fails (P(yes)=0.12, confidence=0.76, weight=2)
+2. Every node in `retrieval_context` contains at least one statement relevant to addressing `input`. -> likely fails (P(yes)=0.21, confidence=0.58)
+3. How much of `retrieval_context` is relevant to addressing `input`? -> ""Less than half"" (expected level=0.36 of 1.00, confidence=0.91)
+Score: 0.20 (weighted mean of 3 applicable questions)."
+24,Faithfulness,0.9833333333333333,True,"Decided by jev (TypeSafe AI), minimum confidence 0.96.
+1. Every factual claim in `actual_output` is supported by the facts in `retrieval_context`. -> clearly holds (P(yes)=0.98, confidence=0.96, weight=2)
+2. No claim in `actual_output` contradicts the facts in `retrieval_context`. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How much of `actual_output` is grounded in the facts in `retrieval_context`? -> ""Fully grounded"" (expected level=0.99 of 1.00, confidence=0.99)
+Score: 0.98 (weighted mean of 3 applicable questions)."
+25,Answer Correctness,0.94,True,"Decided by jev (TypeSafe AI), minimum confidence 0.88.
+1. actual_output 은 expected_output 과 같은 사실을 말한다. -> clearly holds (P(yes)=0.94, confidence=0.88)
+Score: 0.94 (weighted mean of 1 applicable question)."
+25,Answer Relevancy,0.9541666666666667,True,"Decided by jev (TypeSafe AI), minimum confidence 0.84.
+1. Every statement in `actual_output` is relevant to addressing `input`. -> clearly holds (P(yes)=0.92, confidence=0.84, weight=2)
+2. `actual_output` directly addresses what `input` asks for, rather than a different or broader topic. -> clearly holds (P(yes)=0.99, confidence=0.98)
+3. How much of `actual_output` is relevant to addressing `input`? -> ""All of it"" (expected level=0.99 of 1.00, confidence=0.97)
+Score: 0.95 (weighted mean of 3 applicable questions)."
+25,Context Precision,0.93,True,"Decided by jev (TypeSafe AI), minimum confidence 0.76.
+1. In `retrieval_context`, every document useful for arriving at `expected_output` for `input` is listed before every document that is not useful. -> clearly holds (P(yes)=0.88, confidence=0.76, weight=2)
+2. The first document in `retrieval_context` is useful for arriving at `expected_output` for `input`. -> clearly holds (P(yes)=0.99, confidence=0.98)
+3. How well are the documents in `retrieval_context` ordered, with the ones useful for arriving at `expected_output` for `input` first? -> ""Useful documents are all first"" (expected level=0.97 of 1.00, confidence=0.91)
+Score: 0.93 (weighted mean of 3 applicable questions)."
+25,Context Recall,0.9866666666666667,True,"Decided by jev (TypeSafe AI), minimum confidence 0.96.
+1. Every sentence in `expected_output` can be attributed to the facts in `retrieval_context`. -> clearly holds (P(yes)=0.98, confidence=0.96, weight=2)
+2. `retrieval_context` contains the key facts needed to write `expected_output`. -> clearly holds (P(yes)=0.99, confidence=0.98)
+3. How much of `expected_output` can be attributed to the facts in `retrieval_context`? -> ""All of it"" (expected level=1.00 of 1.00, confidence=0.99)
+Score: 0.99 (weighted mean of 3 applicable questions)."
+25,Context Relevancy,0.22166666666666668,False,"Decided by jev (TypeSafe AI), minimum confidence 0.56.
+1. Every statement in `retrieval_context` is relevant to addressing `input`. -> likely fails (P(yes)=0.15, confidence=0.70, weight=2)
+2. Every node in `retrieval_context` contains at least one statement relevant to addressing `input`. -> likely fails (P(yes)=0.22, confidence=0.56)
+3. How much of `retrieval_context` is relevant to addressing `input`? -> ""Less than half"" (expected level=0.37 of 1.00, confidence=0.90)
+Score: 0.22 (weighted mean of 3 applicable questions)."
+25,Faithfulness,0.9766666666666667,True,"Decided by jev (TypeSafe AI), minimum confidence 0.94.
+1. Every factual claim in `actual_output` is supported by the facts in `retrieval_context`. -> clearly holds (P(yes)=0.97, confidence=0.94, weight=2)
+2. No claim in `actual_output` contradicts the facts in `retrieval_context`. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How much of `actual_output` is grounded in the facts in `retrieval_context`? -> ""Fully grounded"" (expected level=0.99 of 1.00, confidence=0.97)
+Score: 0.98 (weighted mean of 3 applicable questions)."
+26,Answer Correctness,0.95,True,"Decided by jev (TypeSafe AI), minimum confidence 0.90.
+1. actual_output 은 expected_output 과 같은 사실을 말한다. -> clearly holds (P(yes)=0.95, confidence=0.90)
+Score: 0.95 (weighted mean of 1 applicable question)."
+26,Answer Relevancy,0.9866666666666667,True,"Decided by jev (TypeSafe AI), minimum confidence 0.96.
+1. Every statement in `actual_output` is relevant to addressing `input`. -> clearly holds (P(yes)=0.98, confidence=0.96, weight=2)
+2. `actual_output` directly addresses what `input` asks for, rather than a different or broader topic. -> clearly holds (P(yes)=0.99, confidence=0.98)
+3. How much of `actual_output` is relevant to addressing `input`? -> ""All of it"" (expected level=1.00 of 1.00, confidence=1.00)
+Score: 0.99 (weighted mean of 3 applicable questions)."
+26,Context Precision,0.9166666666666666,True,"Decided by jev (TypeSafe AI), minimum confidence 0.70.
+1. In `retrieval_context`, every document useful for arriving at `expected_output` for `input` is listed before every document that is not useful. -> clearly holds (P(yes)=0.85, confidence=0.70, weight=2)
+2. The first document in `retrieval_context` is useful for arriving at `expected_output` for `input`. -> clearly holds (P(yes)=0.99, confidence=0.98)
+3. How well are the documents in `retrieval_context` ordered, with the ones useful for arriving at `expected_output` for `input` first? -> ""Useful documents are all first"" (expected level=0.98 of 1.00, confidence=0.94)
+Score: 0.92 (weighted mean of 3 applicable questions)."
+26,Context Recall,0.985,True,"Decided by jev (TypeSafe AI), minimum confidence 0.96.
+1. Every sentence in `expected_output` can be attributed to the facts in `retrieval_context`. -> clearly holds (P(yes)=0.98, confidence=0.96, weight=2)
+2. `retrieval_context` contains the key facts needed to write `expected_output`. -> clearly holds (P(yes)=0.99, confidence=0.98)
+3. How much of `expected_output` can be attributed to the facts in `retrieval_context`? -> ""All of it"" (expected level=0.99 of 1.00, confidence=0.98)
+Score: 0.98 (weighted mean of 3 applicable questions)."
+26,Context Relevancy,0.24666666666666667,False,"Decided by jev (TypeSafe AI), minimum confidence 0.28.
+1. Every statement in `retrieval_context` is relevant to addressing `input`. -> clearly fails (P(yes)=0.13, confidence=0.74, weight=2)
+2. Every node in `retrieval_context` contains at least one statement relevant to addressing `input`. -> unclear (P(yes)=0.36, confidence=0.28)
+3. How much of `retrieval_context` is relevant to addressing `input`? -> ""Less than half"" (expected level=0.37 of 1.00, confidence=0.90)
+Score: 0.25 (weighted mean of 3 applicable questions)."
+26,Faithfulness,0.9916666666666667,True,"Decided by jev (TypeSafe AI), minimum confidence 0.98.
+1. Every factual claim in `actual_output` is supported by the facts in `retrieval_context`. -> clearly holds (P(yes)=0.99, confidence=0.98, weight=2)
+2. No claim in `actual_output` contradicts the facts in `retrieval_context`. -> clearly holds (P(yes)=0.99, confidence=0.98)
+3. How much of `actual_output` is grounded in the facts in `retrieval_context`? -> ""Fully grounded"" (expected level=1.00 of 1.00, confidence=1.00)
+Score: 0.99 (weighted mean of 3 applicable questions)."
+27,Answer Correctness,0.99,True,"Decided by jev (TypeSafe AI), minimum confidence 0.98.
+1. actual_output 은 expected_output 과 같은 사실을 말한다. -> clearly holds (P(yes)=0.99, confidence=0.98)
+Score: 0.99 (weighted mean of 1 applicable question)."
+27,Answer Relevancy,0.9866666666666667,True,"Decided by jev (TypeSafe AI), minimum confidence 0.96.
+1. Every statement in `actual_output` is relevant to addressing `input`. -> clearly holds (P(yes)=0.98, confidence=0.96, weight=2)
+2. `actual_output` directly addresses what `input` asks for, rather than a different or broader topic. -> clearly holds (P(yes)=0.99, confidence=0.98)
+3. How much of `actual_output` is relevant to addressing `input`? -> ""All of it"" (expected level=1.00 of 1.00, confidence=1.00)
+Score: 0.99 (weighted mean of 3 applicable questions)."
+27,Context Precision,0.885,True,"Decided by jev (TypeSafe AI), minimum confidence 0.60.
+1. In `retrieval_context`, every document useful for arriving at `expected_output` for `input` is listed before every document that is not useful. -> likely holds (P(yes)=0.80, confidence=0.60, weight=2)
+2. The first document in `retrieval_context` is useful for arriving at `expected_output` for `input`. -> clearly holds (P(yes)=0.99, confidence=0.98)
+3. How well are the documents in `retrieval_context` ordered, with the ones useful for arriving at `expected_output` for `input` first? -> ""Useful documents are all first"" (expected level=0.95 of 1.00, confidence=0.86)
+Score: 0.89 (weighted mean of 3 applicable questions)."
+27,Context Recall,0.98,True,"Decided by jev (TypeSafe AI), minimum confidence 0.94.
+1. Every sentence in `expected_output` can be attributed to the facts in `retrieval_context`. -> clearly holds (P(yes)=0.98, confidence=0.96, weight=2)
+2. `retrieval_context` contains the key facts needed to write `expected_output`. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How much of `expected_output` can be attributed to the facts in `retrieval_context`? -> ""All of it"" (expected level=0.98 of 1.00, confidence=0.94)
+Score: 0.98 (weighted mean of 3 applicable questions)."
+27,Context Relevancy,0.25083333333333335,False,"Decided by jev (TypeSafe AI), minimum confidence 0.28.
+1. Every statement in `retrieval_context` is relevant to addressing `input`. -> clearly fails (P(yes)=0.13, confidence=0.74, weight=2)
+2. Every node in `retrieval_context` contains at least one statement relevant to addressing `input`. -> unclear (P(yes)=0.36, confidence=0.28)
+3. How much of `retrieval_context` is relevant to addressing `input`? -> ""Less than half"" (expected level=0.38 of 1.00, confidence=0.84)
+Score: 0.25 (weighted mean of 3 applicable questions)."
+27,Faithfulness,0.9841666666666666,True,"Decided by jev (TypeSafe AI), minimum confidence 0.96.
+1. Every factual claim in `actual_output` is supported by the facts in `retrieval_context`. -> clearly holds (P(yes)=0.98, confidence=0.96, weight=2)
+2. No claim in `actual_output` contradicts the facts in `retrieval_context`. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How much of `actual_output` is grounded in the facts in `retrieval_context`? -> ""Fully grounded"" (expected level=1.00 of 1.00, confidence=1.00)
+Score: 0.98 (weighted mean of 3 applicable questions)."
+28,Answer Correctness,0.98,True,"Decided by jev (TypeSafe AI), minimum confidence 0.96.
+1. actual_output 은 expected_output 과 같은 사실을 말한다. -> clearly holds (P(yes)=0.98, confidence=0.96)
+Score: 0.98 (weighted mean of 1 applicable question)."
+28,Answer Relevancy,0.9875,True,"Decided by jev (TypeSafe AI), minimum confidence 0.96.
+1. Every statement in `actual_output` is relevant to addressing `input`. -> clearly holds (P(yes)=0.98, confidence=0.96, weight=2)
+2. `actual_output` directly addresses what `input` asks for, rather than a different or broader topic. -> clearly holds (P(yes)=0.99, confidence=0.98)
+3. How much of `actual_output` is relevant to addressing `input`? -> ""All of it"" (expected level=1.00 of 1.00, confidence=1.00)
+Score: 0.99 (weighted mean of 3 applicable questions)."
+28,Context Precision,0.9116666666666666,True,"Decided by jev (TypeSafe AI), minimum confidence 0.70.
+1. In `retrieval_context`, every document useful for arriving at `expected_output` for `input` is listed before every document that is not useful. -> clearly holds (P(yes)=0.85, confidence=0.70, weight=2)
+2. The first document in `retrieval_context` is useful for arriving at `expected_output` for `input`. -> clearly holds (P(yes)=0.99, confidence=0.98)
+3. How well are the documents in `retrieval_context` ordered, with the ones useful for arriving at `expected_output` for `input` first? -> ""Useful documents are all first"" (expected level=0.96 of 1.00, confidence=0.88)
+Score: 0.91 (weighted mean of 3 applicable questions)."
+28,Context Recall,0.9866666666666667,True,"Decided by jev (TypeSafe AI), minimum confidence 0.96.
+1. Every sentence in `expected_output` can be attributed to the facts in `retrieval_context`. -> clearly holds (P(yes)=0.98, confidence=0.96, weight=2)
+2. `retrieval_context` contains the key facts needed to write `expected_output`. -> clearly holds (P(yes)=0.99, confidence=0.98)
+3. How much of `expected_output` can be attributed to the facts in `retrieval_context`? -> ""All of it"" (expected level=1.00 of 1.00, confidence=1.00)
+Score: 0.99 (weighted mean of 3 applicable questions)."
+28,Context Relevancy,0.22916666666666666,False,"Decided by jev (TypeSafe AI), minimum confidence 0.56.
+1. Every statement in `retrieval_context` is relevant to addressing `input`. -> likely fails (P(yes)=0.16, confidence=0.68, weight=2)
+2. Every node in `retrieval_context` contains at least one statement relevant to addressing `input`. -> likely fails (P(yes)=0.22, confidence=0.56)
+3. How much of `retrieval_context` is relevant to addressing `input`? -> ""Less than half"" (expected level=0.38 of 1.00, confidence=0.86)
+Score: 0.23 (weighted mean of 3 applicable questions)."
+28,Faithfulness,0.9916666666666667,True,"Decided by jev (TypeSafe AI), minimum confidence 0.98.
+1. Every factual claim in `actual_output` is supported by the facts in `retrieval_context`. -> clearly holds (P(yes)=0.99, confidence=0.98, weight=2)
+2. No claim in `actual_output` contradicts the facts in `retrieval_context`. -> clearly holds (P(yes)=0.99, confidence=0.98)
+3. How much of `actual_output` is grounded in the facts in `retrieval_context`? -> ""Fully grounded"" (expected level=1.00 of 1.00, confidence=1.00)
+Score: 0.99 (weighted mean of 3 applicable questions)."
+29,Answer Correctness,0.13,False,"Decided by jev (TypeSafe AI), minimum confidence 0.74.
+1. actual_output 은 expected_output 과 같은 사실을 말한다. -> clearly fails (P(yes)=0.13, confidence=0.74)
+Score: 0.13 (weighted mean of 1 applicable question)."
+29,Answer Relevancy,0.7666666666666666,True,"Decided by jev (TypeSafe AI), minimum confidence 0.56.
+1. Every statement in `actual_output` is relevant to addressing `input`. -> likely holds (P(yes)=0.78, confidence=0.56, weight=2)
+2. `actual_output` directly addresses what `input` asks for, rather than a different or broader topic. -> likely holds (P(yes)=0.82, confidence=0.64)
+3. How much of `actual_output` is relevant to addressing `input`? -> ""Most of it"" (expected level=0.69 of 1.00, confidence=0.88)
+Score: 0.77 (weighted mean of 3 applicable questions)."
+29,Context Precision,0.7191666666666667,True,"Decided by jev (TypeSafe AI), minimum confidence 0.36.
+1. In `retrieval_context`, every document useful for arriving at `expected_output` for `input` is listed before every document that is not useful. -> likely holds (P(yes)=0.68, confidence=0.36, weight=2)
+2. The first document in `retrieval_context` is useful for arriving at `expected_output` for `input`. -> clearly holds (P(yes)=0.97, confidence=0.94)
+3. How well are the documents in `retrieval_context` ordered, with the ones useful for arriving at `expected_output` for `input` first? -> ""Useful documents are mixed with irrelevant ones"", leaning ""Useful documents are mostly first"" (expected level=0.55 of 1.00, confidence=0.36)
+Score: 0.72 (weighted mean of 3 applicable questions)."
+29,Context Recall,0.9608333333333333,True,"Decided by jev (TypeSafe AI), minimum confidence 0.90.
+1. Every sentence in `expected_output` can be attributed to the facts in `retrieval_context`. -> clearly holds (P(yes)=0.95, confidence=0.90, weight=2)
+2. `retrieval_context` contains the key facts needed to write `expected_output`. -> clearly holds (P(yes)=0.97, confidence=0.94)
+3. How much of `expected_output` can be attributed to the facts in `retrieval_context`? -> ""All of it"" (expected level=0.97 of 1.00, confidence=0.92)
+Score: 0.96 (weighted mean of 3 applicable questions)."
+29,Context Relevancy,0.8116666666666666,True,"Decided by jev (TypeSafe AI), minimum confidence 0.42.
+1. Every statement in `retrieval_context` is relevant to addressing `input`. -> likely holds (P(yes)=0.71, confidence=0.42, weight=2)
+2. Every node in `retrieval_context` contains at least one statement relevant to addressing `input`. -> clearly holds (P(yes)=0.86, confidence=0.72)
+3. How much of `retrieval_context` is relevant to addressing `input`? -> ""All of it"" (expected level=0.97 of 1.00, confidence=0.91)
+Score: 0.81 (weighted mean of 3 applicable questions)."
+29,Faithfulness,0.8775000000000001,True,"Decided by jev (TypeSafe AI), minimum confidence 0.74.
+1. Every factual claim in `actual_output` is supported by the facts in `retrieval_context`. -> clearly holds (P(yes)=0.92, confidence=0.84, weight=2)
+2. No claim in `actual_output` contradicts the facts in `retrieval_context`. -> clearly holds (P(yes)=0.92, confidence=0.84)
+3. How much of `actual_output` is grounded in the facts in `retrieval_context`? -> ""Mostly grounded"" (expected level=0.75 of 1.00, confidence=0.74)
+Score: 0.88 (weighted mean of 3 applicable questions)."
+30,Answer Correctness,0.21,False,"Decided by jev (TypeSafe AI), minimum confidence 0.58.
+1. actual_output 은 expected_output 과 같은 사실을 말한다. -> likely fails (P(yes)=0.21, confidence=0.58)
+Score: 0.21 (weighted mean of 1 applicable question)."
+30,Answer Relevancy,0.755,True,"Decided by jev (TypeSafe AI), minimum confidence 0.52.
+1. Every statement in `actual_output` is relevant to addressing `input`. -> likely holds (P(yes)=0.76, confidence=0.52, weight=2)
+2. `actual_output` directly addresses what `input` asks for, rather than a different or broader topic. -> likely holds (P(yes)=0.81, confidence=0.62)
+3. How much of `actual_output` is relevant to addressing `input`? -> ""Most of it"" (expected level=0.69 of 1.00, confidence=0.67)
+Score: 0.76 (weighted mean of 3 applicable questions)."
+30,Context Precision,0.5491666666666667,True,"Decided by jev (TypeSafe AI), minimum confidence 0.20.
+1. In `retrieval_context`, every document useful for arriving at `expected_output` for `input` is listed before every document that is not useful. -> unclear (P(yes)=0.40, confidence=0.20, weight=2)
+2. The first document in `retrieval_context` is useful for arriving at `expected_output` for `input`. -> clearly holds (P(yes)=0.94, confidence=0.88)
+3. How well are the documents in `retrieval_context` ordered, with the ones useful for arriving at `expected_output` for `input` first? -> ""Useful documents are mixed with irrelevant ones"" (expected level=0.46 of 1.00, confidence=0.61)
+Score: 0.55 (weighted mean of 3 applicable questions)."
+30,Context Recall,0.96,True,"Decided by jev (TypeSafe AI), minimum confidence 0.88.
+1. Every sentence in `expected_output` can be attributed to the facts in `retrieval_context`. -> clearly holds (P(yes)=0.94, confidence=0.88, weight=2)
+2. `retrieval_context` contains the key facts needed to write `expected_output`. -> clearly holds (P(yes)=0.97, confidence=0.94)
+3. How much of `expected_output` can be attributed to the facts in `retrieval_context`? -> ""All of it"" (expected level=0.99 of 1.00, confidence=0.98)
+Score: 0.96 (weighted mean of 3 applicable questions)."
+30,Context Relevancy,0.8466666666666667,True,"Decided by jev (TypeSafe AI), minimum confidence 0.54.
+1. Every statement in `retrieval_context` is relevant to addressing `input`. -> likely holds (P(yes)=0.77, confidence=0.54, weight=2)
+2. Every node in `retrieval_context` contains at least one statement relevant to addressing `input`. -> clearly holds (P(yes)=0.88, confidence=0.76)
+3. How much of `retrieval_context` is relevant to addressing `input`? -> ""All of it"" (expected level=0.97 of 1.00, confidence=0.90)
+Score: 0.85 (weighted mean of 3 applicable questions)."
+30,Faithfulness,0.8316666666666667,True,"Decided by jev (TypeSafe AI), minimum confidence 0.58.
+1. Every factual claim in `actual_output` is supported by the facts in `retrieval_context`. -> likely holds (P(yes)=0.82, confidence=0.64, weight=2)
+2. No claim in `actual_output` contradicts the facts in `retrieval_context`. -> clearly holds (P(yes)=0.89, confidence=0.78)
+3. How much of `actual_output` is grounded in the facts in `retrieval_context`? -> ""Mostly grounded"" (expected level=0.80 of 1.00, confidence=0.58)
+Score: 0.83 (weighted mean of 3 applicable questions)."
+31,Answer Correctness,0.92,True,"Decided by jev (TypeSafe AI), minimum confidence 0.84.
+1. actual_output 은 expected_output 과 같은 사실을 말한다. -> clearly holds (P(yes)=0.92, confidence=0.84)
+Score: 0.92 (weighted mean of 1 applicable question)."
+31,Answer Relevancy,0.9741666666666666,True,"Decided by jev (TypeSafe AI), minimum confidence 0.92.
+1. Every statement in `actual_output` is relevant to addressing `input`. -> clearly holds (P(yes)=0.96, confidence=0.92, weight=2)
+2. `actual_output` directly addresses what `input` asks for, rather than a different or broader topic. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How much of `actual_output` is relevant to addressing `input`? -> ""All of it"" (expected level=1.00 of 1.00, confidence=0.99)
+Score: 0.97 (weighted mean of 3 applicable questions)."
+31,Context Precision,0.9275,True,"Decided by jev (TypeSafe AI), minimum confidence 0.78.
+1. In `retrieval_context`, every document useful for arriving at `expected_output` for `input` is listed before every document that is not useful. -> clearly holds (P(yes)=0.89, confidence=0.78, weight=2)
+2. The first document in `retrieval_context` is useful for arriving at `expected_output` for `input`. -> clearly holds (P(yes)=0.97, confidence=0.94)
+3. How well are the documents in `retrieval_context` ordered, with the ones useful for arriving at `expected_output` for `input` first? -> ""Useful documents are all first"" (expected level=0.96 of 1.00, confidence=0.88)
+Score: 0.93 (weighted mean of 3 applicable questions)."
+31,Context Recall,0.9608333333333333,True,"Decided by jev (TypeSafe AI), minimum confidence 0.90.
+1. Every sentence in `expected_output` can be attributed to the facts in `retrieval_context`. -> clearly holds (P(yes)=0.95, confidence=0.90, weight=2)
+2. `retrieval_context` contains the key facts needed to write `expected_output`. -> clearly holds (P(yes)=0.97, confidence=0.94)
+3. How much of `expected_output` can be attributed to the facts in `retrieval_context`? -> ""All of it"" (expected level=0.97 of 1.00, confidence=0.92)
+Score: 0.96 (weighted mean of 3 applicable questions)."
+31,Context Relevancy,0.685,True,"Decided by jev (TypeSafe AI), minimum confidence 0.10.
+1. Every statement in `retrieval_context` is relevant to addressing `input`. -> unclear (P(yes)=0.45, confidence=0.10, weight=2)
+2. Every node in `retrieval_context` contains at least one statement relevant to addressing `input`. -> clearly holds (P(yes)=0.96, confidence=0.92)
+3. How much of `retrieval_context` is relevant to addressing `input`? -> ""All of it"" (expected level=0.88 of 1.00, confidence=0.66)
+Score: 0.69 (weighted mean of 3 applicable questions)."
+31,Faithfulness,0.97,True,"Decided by jev (TypeSafe AI), minimum confidence 0.92.
+1. Every factual claim in `actual_output` is supported by the facts in `retrieval_context`. -> clearly holds (P(yes)=0.96, confidence=0.92, weight=2)
+2. No claim in `actual_output` contradicts the facts in `retrieval_context`. -> clearly holds (P(yes)=0.97, confidence=0.94)
+3. How much of `actual_output` is grounded in the facts in `retrieval_context`? -> ""Fully grounded"" (expected level=0.99 of 1.00, confidence=0.98)
+Score: 0.97 (weighted mean of 3 applicable questions)."
+32,Answer Correctness,0.9,True,"Decided by jev (TypeSafe AI), minimum confidence 0.80.
+1. actual_output 은 expected_output 과 같은 사실을 말한다. -> clearly holds (P(yes)=0.90, confidence=0.80)
+Score: 0.90 (weighted mean of 1 applicable question)."
+32,Answer Relevancy,0.9383333333333334,True,"Decided by jev (TypeSafe AI), minimum confidence 0.80.
+1. Every statement in `actual_output` is relevant to addressing `input`. -> clearly holds (P(yes)=0.90, confidence=0.80, weight=2)
+2. `actual_output` directly addresses what `input` asks for, rather than a different or broader topic. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How much of `actual_output` is relevant to addressing `input`? -> ""All of it"" (expected level=0.97 of 1.00, confidence=0.92)
+Score: 0.94 (weighted mean of 3 applicable questions)."
+32,Context Precision,0.9341666666666667,True,"Decided by jev (TypeSafe AI), minimum confidence 0.80.
+1. In `retrieval_context`, every document useful for arriving at `expected_output` for `input` is listed before every document that is not useful. -> clearly holds (P(yes)=0.90, confidence=0.80, weight=2)
+2. The first document in `retrieval_context` is useful for arriving at `expected_output` for `input`. -> clearly holds (P(yes)=0.96, confidence=0.92)
+3. How well are the documents in `retrieval_context` ordered, with the ones useful for arriving at `expected_output` for `input` first? -> ""Useful documents are all first"" (expected level=0.98 of 1.00, confidence=0.91)
+Score: 0.93 (weighted mean of 3 applicable questions)."
+32,Context Recall,0.9741666666666666,True,"Decided by jev (TypeSafe AI), minimum confidence 0.92.
+1. Every sentence in `expected_output` can be attributed to the facts in `retrieval_context`. -> clearly holds (P(yes)=0.96, confidence=0.92, weight=2)
+2. `retrieval_context` contains the key facts needed to write `expected_output`. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How much of `expected_output` can be attributed to the facts in `retrieval_context`? -> ""All of it"" (expected level=1.00 of 1.00, confidence=0.99)
+Score: 0.97 (weighted mean of 3 applicable questions)."
+32,Context Relevancy,0.7283333333333334,True,"Decided by jev (TypeSafe AI), minimum confidence 0.06.
+1. Every statement in `retrieval_context` is relevant to addressing `input`. -> unclear (P(yes)=0.53, confidence=0.06, weight=2)
+2. Every node in `retrieval_context` contains at least one statement relevant to addressing `input`. -> clearly holds (P(yes)=0.96, confidence=0.92)
+3. How much of `retrieval_context` is relevant to addressing `input`? -> ""All of it"" (expected level=0.89 of 1.00, confidence=0.69)
+Score: 0.73 (weighted mean of 3 applicable questions)."
+32,Faithfulness,0.97,True,"Decided by jev (TypeSafe AI), minimum confidence 0.92.
+1. Every factual claim in `actual_output` is supported by the facts in `retrieval_context`. -> clearly holds (P(yes)=0.96, confidence=0.92, weight=2)
+2. No claim in `actual_output` contradicts the facts in `retrieval_context`. -> clearly holds (P(yes)=0.97, confidence=0.94)
+3. How much of `actual_output` is grounded in the facts in `retrieval_context`? -> ""Fully grounded"" (expected level=0.99 of 1.00, confidence=0.98)
+Score: 0.97 (weighted mean of 3 applicable questions)."
+33,Answer Correctness,0.95,True,"Decided by jev (TypeSafe AI), minimum confidence 0.90.
+1. actual_output 은 expected_output 과 같은 사실을 말한다. -> clearly holds (P(yes)=0.95, confidence=0.90)
+Score: 0.95 (weighted mean of 1 applicable question)."
+33,Answer Relevancy,0.9633333333333333,True,"Decided by jev (TypeSafe AI), minimum confidence 0.88.
+1. Every statement in `actual_output` is relevant to addressing `input`. -> clearly holds (P(yes)=0.94, confidence=0.88, weight=2)
+2. `actual_output` directly addresses what `input` asks for, rather than a different or broader topic. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How much of `actual_output` is relevant to addressing `input`? -> ""All of it"" (expected level=0.99 of 1.00, confidence=0.99)
+Score: 0.96 (weighted mean of 3 applicable questions)."
+33,Context Precision,0.9366666666666666,True,"Decided by jev (TypeSafe AI), minimum confidence 0.80.
+1. In `retrieval_context`, every document useful for arriving at `expected_output` for `input` is listed before every document that is not useful. -> clearly holds (P(yes)=0.90, confidence=0.80, weight=2)
+2. The first document in `retrieval_context` is useful for arriving at `expected_output` for `input`. -> clearly holds (P(yes)=0.97, confidence=0.94)
+3. How well are the documents in `retrieval_context` ordered, with the ones useful for arriving at `expected_output` for `input` first? -> ""Useful documents are all first"" (expected level=0.98 of 1.00, confidence=0.92)
+Score: 0.94 (weighted mean of 3 applicable questions)."
+33,Context Recall,0.9725,True,"Decided by jev (TypeSafe AI), minimum confidence 0.92.
+1. Every sentence in `expected_output` can be attributed to the facts in `retrieval_context`. -> clearly holds (P(yes)=0.96, confidence=0.92, weight=2)
+2. `retrieval_context` contains the key facts needed to write `expected_output`. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How much of `expected_output` can be attributed to the facts in `retrieval_context`? -> ""All of it"" (expected level=0.99 of 1.00, confidence=0.98)
+Score: 0.97 (weighted mean of 3 applicable questions)."
+33,Context Relevancy,0.7458333333333333,True,"Decided by jev (TypeSafe AI), minimum confidence 0.10.
+1. Every statement in `retrieval_context` is relevant to addressing `input`. -> unclear (P(yes)=0.55, confidence=0.10, weight=2)
+2. Every node in `retrieval_context` contains at least one statement relevant to addressing `input`. -> clearly holds (P(yes)=0.94, confidence=0.88)
+3. How much of `retrieval_context` is relevant to addressing `input`? -> ""All of it"" (expected level=0.94 of 1.00, confidence=0.83)
+Score: 0.75 (weighted mean of 3 applicable questions)."
+33,Faithfulness,0.9675,True,"Decided by jev (TypeSafe AI), minimum confidence 0.92.
+1. Every factual claim in `actual_output` is supported by the facts in `retrieval_context`. -> clearly holds (P(yes)=0.96, confidence=0.92, weight=2)
+2. No claim in `actual_output` contradicts the facts in `retrieval_context`. -> clearly holds (P(yes)=0.96, confidence=0.92)
+3. How much of `actual_output` is grounded in the facts in `retrieval_context`? -> ""Fully grounded"" (expected level=0.99 of 1.00, confidence=0.97)
+Score: 0.97 (weighted mean of 3 applicable questions)."
+34,Answer Correctness,0.92,True,"Decided by jev (TypeSafe AI), minimum confidence 0.84.
+1. actual_output 은 expected_output 과 같은 사실을 말한다. -> clearly holds (P(yes)=0.92, confidence=0.84)
+Score: 0.92 (weighted mean of 1 applicable question)."
+34,Answer Relevancy,0.8025,True,"Decided by jev (TypeSafe AI), minimum confidence 0.36.
+1. Every statement in `actual_output` is relevant to addressing `input`. -> likely holds (P(yes)=0.68, confidence=0.36, weight=2)
+2. `actual_output` directly addresses what `input` asks for, rather than a different or broader topic. -> clearly holds (P(yes)=0.96, confidence=0.92)
+3. How much of `actual_output` is relevant to addressing `input`? -> ""All of it"" (expected level=0.89 of 1.00, confidence=0.68)
+Score: 0.80 (weighted mean of 3 applicable questions)."
+34,Context Precision,0.9166666666666666,True,"Decided by jev (TypeSafe AI), minimum confidence 0.70.
+1. In `retrieval_context`, every document useful for arriving at `expected_output` for `input` is listed before every document that is not useful. -> clearly holds (P(yes)=0.85, confidence=0.70, weight=2)
+2. The first document in `retrieval_context` is useful for arriving at `expected_output` for `input`. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How well are the documents in `retrieval_context` ordered, with the ones useful for arriving at `expected_output` for `input` first? -> ""Useful documents are all first"" (expected level=0.99 of 1.00, confidence=0.97)
+Score: 0.92 (weighted mean of 3 applicable questions)."
+34,Context Recall,0.9550000000000001,True,"Decided by jev (TypeSafe AI), minimum confidence 0.86.
+1. Every sentence in `expected_output` can be attributed to the facts in `retrieval_context`. -> clearly holds (P(yes)=0.93, confidence=0.86, weight=2)
+2. `retrieval_context` contains the key facts needed to write `expected_output`. -> clearly holds (P(yes)=0.97, confidence=0.94)
+3. How much of `expected_output` can be attributed to the facts in `retrieval_context`? -> ""All of it"" (expected level=0.99 of 1.00, confidence=0.98)
+Score: 0.96 (weighted mean of 3 applicable questions)."
+34,Context Relevancy,0.49333333333333335,False,"Decided by jev (TypeSafe AI), minimum confidence 0.32.
+1. Every statement in `retrieval_context` is relevant to addressing `input`. -> likely fails (P(yes)=0.29, confidence=0.42, weight=2)
+2. Every node in `retrieval_context` contains at least one statement relevant to addressing `input`. -> likely holds (P(yes)=0.66, confidence=0.32)
+3. How much of `retrieval_context` is relevant to addressing `input`? -> ""Most of it"" (expected level=0.73 of 1.00, confidence=0.53)
+Score: 0.49 (weighted mean of 3 applicable questions)."
+34,Faithfulness,0.9283333333333333,True,"Decided by jev (TypeSafe AI), minimum confidence 0.78.
+1. Every factual claim in `actual_output` is supported by the facts in `retrieval_context`. -> clearly holds (P(yes)=0.89, confidence=0.78, weight=2)
+2. No claim in `actual_output` contradicts the facts in `retrieval_context`. -> clearly holds (P(yes)=0.95, confidence=0.90)
+3. How much of `actual_output` is grounded in the facts in `retrieval_context`? -> ""Fully grounded"" (expected level=0.98 of 1.00, confidence=0.96)
+Score: 0.93 (weighted mean of 3 applicable questions)."
+35,Answer Correctness,0.91,True,"Decided by jev (TypeSafe AI), minimum confidence 0.82.
+1. actual_output 은 expected_output 과 같은 사실을 말한다. -> clearly holds (P(yes)=0.91, confidence=0.82)
+Score: 0.91 (weighted mean of 1 applicable question)."
+35,Answer Relevancy,0.925,True,"Decided by jev (TypeSafe AI), minimum confidence 0.76.
+1. Every statement in `actual_output` is relevant to addressing `input`. -> clearly holds (P(yes)=0.88, confidence=0.76, weight=2)
+2. `actual_output` directly addresses what `input` asks for, rather than a different or broader topic. -> clearly holds (P(yes)=0.97, confidence=0.94)
+3. How much of `actual_output` is relevant to addressing `input`? -> ""All of it"" (expected level=0.97 of 1.00, confidence=0.92)
+Score: 0.93 (weighted mean of 3 applicable questions)."
+35,Context Precision,0.8558333333333333,True,"Decided by jev (TypeSafe AI), minimum confidence 0.56.
+1. In `retrieval_context`, every document useful for arriving at `expected_output` for `input` is listed before every document that is not useful. -> likely holds (P(yes)=0.78, confidence=0.56, weight=2)
+2. The first document in `retrieval_context` is useful for arriving at `expected_output` for `input`. -> clearly holds (P(yes)=0.97, confidence=0.94)
+3. How well are the documents in `retrieval_context` ordered, with the ones useful for arriving at `expected_output` for `input` first? -> ""Useful documents are all first"" (expected level=0.89 of 1.00, confidence=0.67)
+Score: 0.86 (weighted mean of 3 applicable questions)."
+35,Context Recall,0.9733333333333333,True,"Decided by jev (TypeSafe AI), minimum confidence 0.92.
+1. Every sentence in `expected_output` can be attributed to the facts in `retrieval_context`. -> clearly holds (P(yes)=0.96, confidence=0.92, weight=2)
+2. `retrieval_context` contains the key facts needed to write `expected_output`. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How much of `expected_output` can be attributed to the facts in `retrieval_context`? -> ""All of it"" (expected level=0.99 of 1.00, confidence=0.99)
+Score: 0.97 (weighted mean of 3 applicable questions)."
+35,Context Relevancy,0.8841666666666667,True,"Decided by jev (TypeSafe AI), minimum confidence 0.64.
+1. Every statement in `retrieval_context` is relevant to addressing `input`. -> likely holds (P(yes)=0.82, confidence=0.64, weight=2)
+2. Every node in `retrieval_context` contains at least one statement relevant to addressing `input`. -> clearly holds (P(yes)=0.91, confidence=0.82)
+3. How much of `retrieval_context` is relevant to addressing `input`? -> ""All of it"" (expected level=0.99 of 1.00, confidence=0.97)
+Score: 0.88 (weighted mean of 3 applicable questions)."
+35,Faithfulness,0.9391666666666667,True,"Decided by jev (TypeSafe AI), minimum confidence 0.84.
+1. Every factual claim in `actual_output` is supported by the facts in `retrieval_context`. -> clearly holds (P(yes)=0.93, confidence=0.86, weight=2)
+2. No claim in `actual_output` contradicts the facts in `retrieval_context`. -> clearly holds (P(yes)=0.92, confidence=0.84)
+3. How much of `actual_output` is grounded in the facts in `retrieval_context`? -> ""Fully grounded"" (expected level=0.98 of 1.00, confidence=0.94)
+Score: 0.94 (weighted mean of 3 applicable questions)."
+36,Answer Correctness,0.95,True,"Decided by jev (TypeSafe AI), minimum confidence 0.90.
+1. actual_output 은 expected_output 과 같은 사실을 말한다. -> clearly holds (P(yes)=0.95, confidence=0.90)
+Score: 0.95 (weighted mean of 1 applicable question)."
+36,Answer Relevancy,0.7191666666666667,True,"Decided by jev (TypeSafe AI), minimum confidence 0.10.
+1. Every statement in `actual_output` is relevant to addressing `input`. -> unclear (P(yes)=0.55, confidence=0.10, weight=2)
+2. `actual_output` directly addresses what `input` asks for, rather than a different or broader topic. -> clearly holds (P(yes)=0.97, confidence=0.94)
+3. How much of `actual_output` is relevant to addressing `input`? -> ""Most of it"", leaning ""All of it"" (expected level=0.81 of 1.00, confidence=0.52)
+Score: 0.72 (weighted mean of 3 applicable questions)."
+36,Context Precision,0.9283333333333333,True,"Decided by jev (TypeSafe AI), minimum confidence 0.76.
+1. In `retrieval_context`, every document useful for arriving at `expected_output` for `input` is listed before every document that is not useful. -> clearly holds (P(yes)=0.88, confidence=0.76, weight=2)
+2. The first document in `retrieval_context` is useful for arriving at `expected_output` for `input`. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How well are the documents in `retrieval_context` ordered, with the ones useful for arriving at `expected_output` for `input` first? -> ""Useful documents are all first"" (expected level=0.97 of 1.00, confidence=0.91)
+Score: 0.93 (weighted mean of 3 applicable questions)."
+36,Context Recall,0.9675,True,"Decided by jev (TypeSafe AI), minimum confidence 0.90.
+1. Every sentence in `expected_output` can be attributed to the facts in `retrieval_context`. -> clearly holds (P(yes)=0.95, confidence=0.90, weight=2)
+2. `retrieval_context` contains the key facts needed to write `expected_output`. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How much of `expected_output` can be attributed to the facts in `retrieval_context`? -> ""All of it"" (expected level=0.99 of 1.00, confidence=0.98)
+Score: 0.97 (weighted mean of 3 applicable questions)."
+36,Context Relevancy,0.31083333333333335,False,"Decided by jev (TypeSafe AI), minimum confidence 0.34.
+1. Every statement in `retrieval_context` is relevant to addressing `input`. -> likely fails (P(yes)=0.18, confidence=0.64, weight=2)
+2. Every node in `retrieval_context` contains at least one statement relevant to addressing `input`. -> likely fails (P(yes)=0.33, confidence=0.34)
+3. How much of `retrieval_context` is relevant to addressing `input`? -> ""Less than half"", leaning ""Most of it"" (expected level=0.55 of 1.00, confidence=0.34)
+Score: 0.31 (weighted mean of 3 applicable questions)."
+36,Faithfulness,0.9341666666666667,True,"Decided by jev (TypeSafe AI), minimum confidence 0.80.
+1. Every factual claim in `actual_output` is supported by the facts in `retrieval_context`. -> clearly holds (P(yes)=0.90, confidence=0.80, weight=2)
+2. No claim in `actual_output` contradicts the facts in `retrieval_context`. -> clearly holds (P(yes)=0.95, confidence=0.90)
+3. How much of `actual_output` is grounded in the facts in `retrieval_context`? -> ""Fully grounded"" (expected level=0.99 of 1.00, confidence=0.97)
+Score: 0.93 (weighted mean of 3 applicable questions)."
+37,Answer Correctness,0.98,True,"Decided by jev (TypeSafe AI), minimum confidence 0.96.
+1. actual_output 은 expected_output 과 같은 사실을 말한다. -> clearly holds (P(yes)=0.98, confidence=0.96)
+Score: 0.98 (weighted mean of 1 applicable question)."
+38,Answer Correctness,0.98,True,"Decided by jev (TypeSafe AI), minimum confidence 0.96.
+1. actual_output 은 expected_output 과 같은 사실을 말한다. -> clearly holds (P(yes)=0.98, confidence=0.96)
+Score: 0.98 (weighted mean of 1 applicable question)."

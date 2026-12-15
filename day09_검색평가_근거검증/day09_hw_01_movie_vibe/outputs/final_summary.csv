@@ -1,0 +1,4 @@
+﻿,Faithfulness,Answer Relevancy,Answer Correctness,Context Precision,Context Recall,Context Relevancy
+베이스라인,0.8,0.73,0.64,0.63,0.6,0.2
+하이브리드만,0.93,0.96,0.91,1.0,1.0,0.62
+차이,0.12,0.22,0.27,0.37,0.4,0.42
