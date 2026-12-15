@@ -34,9 +34,12 @@ def load_to_store():
     return len(documents)
 
 
-def search_semantic(question, k=3):
-    """질문과 가까운 영화 k편을 (Document, 유사도) 목록으로 돌려줍니다. 유사도는 1에 가까울수록 비슷합니다."""
-    return get_store().similarity_search_with_relevance_scores(question, k=k)
+def search_semantic(question, k=3, filter=None):
+    """질문과 가까운 영화 k편을 (Document, 유사도) 목록으로 돌려줍니다. 유사도는 1에 가까울수록 비슷합니다.
+
+    filter 는 Chroma 필터입니다. 주면 조건에 맞는 영화 안에서만 찾습니다(6단계).
+    """
+    return get_store().similarity_search_with_relevance_scores(question, k=k, filter=filter)
 
 
 if __name__ == "__main__":
