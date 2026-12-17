@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A안 · 단일 그래프 | 면접 롤플레잉 설계</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --page: #eef4f3; --panel: #fff; --ink: #142f34; --muted: #40575c;
+  --line: #c9d9da; --wire: #5f777a; --accent: #056b63; --tint: #e4f5ef;
+  --grid: #d6e4e1;
+  font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #0e1b20; --panel: #17282e; --ink: #edf5f4; --muted: #b0c6c8;
+    --line: #3a5358; --wire: #9bb1b5; --accent: #85dfc9; --tint: #1b3938;
+    --grid: #2d454a;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); line-height: 1.65; }
+main { margin: 0 auto; width: min(100% - 2rem, 72rem); padding: 2rem 0 3rem; }
+header { border-top: 3px solid var(--accent); padding: 1.1rem 0 1.5rem; }
+nav, .legend { display: flex; flex-wrap: wrap; gap: .6rem 1.25rem; align-items: center; }
+nav { padding-bottom: 1rem; }
+a { color: var(--accent); text-underline-offset: .2em; }
+nav [aria-current] { color: var(--ink); font-weight: 700; text-decoration: none; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+h1, h2, h3 { line-height: 1.25; margin: 0; }
+h1 { font-size: clamp(1.85rem, 4.5vw, 3.35rem); letter-spacing: -.045em; }
+h2 { font-size: 1.45rem; letter-spacing: -.025em; }
+h3 { font-size: 1.08rem; }
+p { margin: .5rem 0 0; }
+header p, .muted { color: var(--muted); }
+section { margin-top: 1.2rem; }
+.graphs { margin-top: 0; }
+.section-head { display: flex; flex-wrap: wrap; gap: .6rem 1.5rem; align-items: center; justify-content: space-between; margin-bottom: .7rem; }
+.legend { font-size: .875rem; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: .4rem; }
+.legend i { width: 1.65rem; border-top: 2px solid var(--wire); }
+.legend .conditional { border-top: 2px dashed var(--accent); }
+figure { margin: 0; border: 1px solid var(--line); border-radius: .9rem; overflow: hidden; background: var(--panel); }
+figure + figure { margin-top: .8rem; }
+figcaption { padding: .65rem 1rem; font-weight: 700; border-bottom: 1px solid var(--line); }
+.graph { display: block; width: 100%; height: auto; background-image: radial-gradient(var(--grid) .7px, transparent .7px); background-size: 17px 17px; }
+.connector, .condition { fill: none; stroke: var(--wire); stroke-width: 1.7; stroke-linejoin: round; }
+.condition { stroke: var(--accent); stroke-dasharray: 5 4; }
+.arrow { fill: var(--wire); }
+.arrow-cond { fill: var(--accent); }
+.box { fill: var(--panel); stroke: var(--line); stroke-width: 1.4; }
+.box.core, .box.group { fill: var(--tint); stroke: var(--accent); }
+.box.group { stroke-dasharray: 6 4; }
+.node-title { fill: var(--ink); font-size: 18px; font-weight: 700; }
+.node-sub { fill: var(--muted); font-size: 14px; font-weight: 500; }
+.edge-label { fill: var(--accent); font-size: 14.5px; font-weight: 700; paint-order: stroke fill; stroke: var(--panel); stroke-width: 5px; stroke-linejoin: round; }
+.sr-flow { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: .9rem; padding: clamp(1rem, 2.8vw, 1.65rem); }
+.twocol { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+.twocol > section { min-width: 0; }
+dl { margin: .75rem 0 0; }
+.role { display: grid; grid-template-columns: minmax(8rem,.31fr) 1fr; gap: .35rem 1rem; padding: .65rem 0; border-top: 1px solid var(--line); }
+dt { font-weight: 700; }
+dd { margin: 0; }
+ol, ul { padding-inline-start: 1.4rem; margin: .6rem 0 0; }
+li + li { margin-top: .4rem; }
+code { font-size: .9em; overflow-wrap: anywhere; }
+footer { padding-top: 1.25rem; font-size: .875rem; color: var(--muted); }
+@media (max-width: 53rem) {
+  main { width: min(100% - 1.25rem, 72rem); padding-top: 1rem; }
+  .twocol { grid-template-columns: 1fr; gap: 0; }
+  .graph { display: none; }
+  .sr-flow { position: static; width: auto; height: auto; padding: .85rem 1rem 1rem 2.35rem; overflow: visible; clip-path: none; white-space: normal; margin: 0; }
+  .sr-flow li::marker { color: var(--accent); }
+  .legend { display: none; }
+}
+@media (max-width: 33rem) {
+  .role { grid-template-columns: 1fr; gap: .15rem; }
+}
+@media print {
+  main { width: 100%; padding: 0; }
+  nav, .legend { display: none; }
+  .graph { display: block; }
+  .sr-flow { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  figure, .twocol, .role { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <nav aria-label="설계안 비교"><a href="interview-graph-a.html" aria-current="page">A안 · 단일 그래프</a><a href="interview-graph-b.html">B안 · 하위 그래프</a></nav>
+  <h1>A안 · 단일 그래프</h1>
+  <p>분류부터 5라운드 최종 리포트까지 하나의 StateGraph에서 처리한다.</p>
+</header>
+<section class="graphs" aria-labelledby="graph">
+  <div class="section-head">
+    <h2 id="graph">그래프 구조도</h2>
+    <div class="legend"><span><i></i>고정 연결</span><span><i class="conditional"></i>조건 분기</span></div>
+  </div>
+  <figure><figcaption>한 턴의 흐름</figcaption>
+<svg class="graph" viewBox="0 0 1060 549" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <marker id="flat-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="arrow" d="M0 0 L8 4 L0 8 Z"/></marker>
+  <marker id="flat-arrow-cond" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="arrow-cond" d="M0 0 L8 4 L0 8 Z"/></marker>
+</defs>
+<path class="connector" d="M530 57 V78" marker-end="url(#flat-arrow)"/>
+<path class="condition" d="M530 135 V163 H196 V220" marker-end="url(#flat-arrow-cond)"/>
+<path class="condition" d="M530 163 H679 V220" marker-end="url(#flat-arrow-cond)"/>
+<path class="condition" d="M679 163 H915 V220" marker-end="url(#flat-arrow-cond)"/>
+<path class="condition" d="M433 163 V220" marker-end="url(#flat-arrow-cond)"/>
+<path class="condition" d="M104 248 H42 V473"/>
+<path class="condition" d="M196 276 V363" marker-end="url(#flat-arrow-cond)"/>
+<path class="condition" d="M433 276 V310 H262 V363" marker-end="url(#flat-arrow-cond)"/>
+<path class="condition" d="M433 310 V363" marker-end="url(#flat-arrow-cond)"/>
+<path class="connector" d="M196 421 V473"/>
+<path class="connector" d="M433 421 V473"/>
+<path class="connector" d="M679 276 V473"/>
+<path class="connector" d="M915 276 V473"/>
+<path class="connector" d="M42 473 H915"/>
+<path class="connector" d="M530 473 V490" marker-end="url(#flat-arrow)"/>
+<rect class="box terminal" x="456" y="19" width="148" height="38" rx="19.0"/><text class="node-title" x="530.0" y="44.0" text-anchor="middle">START</text>
+<rect class="box " x="407" y="78" width="246" height="57" rx="10"/><text class="node-title" x="530.0" y="102" text-anchor="middle">입력 분류</text><text class="node-sub" x="530.0" y="123" text-anchor="middle">Jev · 입력의 의도</text>
+<rect class="box core" x="104" y="220" width="184" height="56" rx="10"/><text class="node-title" x="196.0" y="244" text-anchor="middle">면접관 선택</text><text class="node-sub" x="196.0" y="265" text-anchor="middle">Jev · 유형 하나 선택</text>
+<rect class="box " x="587" y="220" width="184" height="56" rx="10"/><text class="node-title" x="679.0" y="244" text-anchor="middle">결과 조회</text><text class="node-sub" x="679.0" y="265" text-anchor="middle">진행도 또는 저장된 결과</text>
+<rect class="box " x="823" y="220" width="184" height="56" rx="10"/><text class="node-title" x="915.0" y="244" text-anchor="middle">대화 안내</text><text class="node-sub" x="915.0" y="265" text-anchor="middle">잡담 또는 상태 안내</text>
+<text class="edge-label" x="196" y="196" text-anchor="middle">면접관 선택 요청</text>
+<text class="edge-label" x="433" y="196" text-anchor="middle">채점 가능한 답변</text>
+<text class="edge-label" x="679" y="196" text-anchor="middle">결과 요청</text>
+<text class="edge-label" x="915" y="196" text-anchor="middle">잡담 · 채점 불가</text>
+<rect class="box core" x="341" y="220" width="184" height="56" rx="10"/><text class="node-title" x="433.0" y="244" text-anchor="middle">답변 채점</text><text class="node-sub" x="433.0" y="265" text-anchor="middle">Solar · 점수와 피드백</text>
+<rect class="box core" x="104" y="363" width="184" height="58" rx="10"/><text class="node-title" x="196.0" y="387" text-anchor="middle">질문 생성</text><text class="node-sub" x="196.0" y="408" text-anchor="middle">Solar · 질문 하나</text>
+<rect class="box core" x="341" y="363" width="184" height="58" rx="10"/><text class="node-title" x="433.0" y="387" text-anchor="middle">최종 리포트 생성</text><text class="node-sub" x="433.0" y="408" text-anchor="middle">점수 합산 · Solar 요약</text>
+<rect class="box terminal" x="456" y="490" width="148" height="38" rx="19.0"/><text class="node-title" x="530.0" y="515.0" text-anchor="middle">END</text>
+<text class="edge-label" x="52" y="298" text-anchor="start">보류·재선택</text>
+<text class="edge-label" x="208" y="328" text-anchor="start">선택 성공</text>
+<text class="edge-label" x="343" y="303" text-anchor="middle">채점 완료 1~4회</text>
+<text class="edge-label" x="445" y="341" text-anchor="start">채점 완료 5회</text>
+</svg>
+<ul class="sr-flow">
+<li>START → <strong>입력 분류</strong>.</li>
+<li>면접관 선택 요청 → <strong>면접관 선택</strong> → 첫 선택에 성공하면 <strong>질문 생성</strong> → END. 선택을 보류하거나 재선택을 요청하면 안내 → END.</li>
+<li>채점 가능한 답변 → <strong>답변 채점</strong> → 채점 완료가 1~4회면 <strong>질문 생성</strong>, 5회면 <strong>최종 리포트 생성</strong> → END.</li>
+<li>결과 요청 → <strong>결과 조회</strong> → END.</li>
+<li>잡담 또는 채점할 질문이 없는 답변 → <strong>대화 안내</strong> → END.</li>
+</ul></figure>
+</section>
+<div class="twocol">
+  <section class="panel" aria-labelledby="choice">
+    <h2 id="choice">장단점</h2>
+    <p><strong>장점.</strong> 분류 결과가 어디로 이어지는지 한눈에 보인다. 과제의 분류 → 질문·채점 → 결과 분기 순서에 맞춰 노드를 붙이고 실행 경로를 확인하기 쉽다.</p>
+    <p><strong>단점.</strong> 면접 유형별 절차나 기능이 늘어나면 입력 처리와 면접 진행의 엣지가 한 그래프에 모인다. 면접 진행 전체를 다른 앱에 붙이려면 그래프를 다시 묶어야 한다.</p>
+  </section>
+  <section class="panel" aria-labelledby="routing">
+    <h2 id="routing">조건 분기의 기준</h2>
+    <p>분류 결과를 읽는 라우팅 함수가 한 경로를 고른다. 면접 답변은 대기 중인 질문이 있고 5회 미만을 채점했을 때만 채점 경로로 보낸다.</p><p>면접관 선택에 성공하면 첫 질문을 만든다. 채점 뒤에는 완료 횟수로 다음 질문과 최종 리포트 중 하나를 고른다.</p>
+  </section>
+</div>
+<section class="panel" aria-labelledby="roles">
+  <h2 id="roles">노드별 역할</h2>
+  <dl><div class="role"><dt>입력 분류</dt><dd>Jev의 <code>Choice</code>가 최신 메시지와 대기 중인 질문을 보고 면접관 선택 요청, 면접 답변, 결과 요청, 잡담 중 하나를 고른다. “잘 모르겠습니다”도 질문에 대한 응답이면 면접 답변이다.</dd></div>
+<div class="role"><dt>면접관 선택</dt><dd>면접관이 비어 있으면 Jev의 <code>Choice</code>로 기술·인성·압박 중 하나를 정한다. 선택이 모호하면 다시 골라 달라고 안내한다. 이미 정했다면 다른 면접관으로 연습할 새 세션을 안내한다.</dd></div>
+<div class="role"><dt>답변 채점</dt><dd>회사·직무와 면접관, 대기 중인 실제 질문, 최신 답변을 Solar에 줘 Pydantic 구조화 출력으로 1~5의 정수 점수, 잘한 점, 고칠 점을 받는다. 유효한 채점 결과를 라운드에 한 건 기록하고 대기 질문을 해제한다.</dd></div>
+<div class="role"><dt>질문 생성</dt><dd>Solar가 회사·직무와 면접관의 관점 및 말투를 반영해 질문을 하나 만든다. 기술 면접관은 기술적 판단과 근거를 구체적으로, 인성 면접관은 경험과 협업을 차분하게, 압박 면접관은 판단과 근거를 단호하게 묻는다. 질문은 대화와 답변 대기 상태에 남긴다.</dd></div>
+<div class="role"><dt>최종 리포트 생성</dt><dd>5개 점수를 합해 25점 만점 총점을 표시한다. Solar는 회사·직무와 5개의 피드백을 바탕으로 강점, 약점, 다음 연습 항목을 구조화 출력으로 작성한다. 합계와 요약을 저장하고 즉시 보여 준다.</dd></div>
+<div class="role"><dt>결과 조회</dt><dd>5라운드 전에는 진행도와 최종 리포트가 나오는 시점을 알린다. 완료 후에는 저장된 최종 리포트를 다시 보여 준다.</dd></div>
+<div class="role"><dt>대화 안내</dt><dd>잡담에는 짧게 응답한다. 질문 전에 답한 경우 면접관 선택을, 종료 후에 답한 경우 결과 조회나 새 세션을 안내한다. 답변을 기다리는 중에는 같은 질문에서 면접을 계속할 수 있다.</dd></div></dl>
+</section>
+
+<section class="panel" aria-labelledby="state">
+  <h2 id="state">대화와 세션을 저장하는 방식</h2>
+  <p>State에는 회사, 직무, 면접관, 대화 메시지, 대기 중인 질문, 완료 라운드와 라운드별 점수·피드백, 최종 리포트를 둔다. 채점 결과를 저장할 때만 완료 라운드를 늘린다. 요청을 조회하거나 잡담을 해도 대기 중인 질문은 이어서 답할 수 있다.</p>
+  <ol>
+    <li><strong>새 세션.</strong> Streamlit 사이드바에서 회사와 직무를 받고 새 <code>thread_id</code>를 만든다. 대화로 면접관을 고르게 안내하고, 첫 그래프 호출에 회사·직무와 최신 메시지를 전달한다.</li>
+    <li><strong>턴 저장.</strong> <code>SqliteSaver</code>가 <code>checkpoint.db</code>에 해당 <code>thread_id</code>의 State를 저장한다. 앱의 세션 목록 테이블에는 <code>thread_id</code>, 회사, 직무, 면접관, 생성 시각을 둔다. 면접관을 아직 고르지 않은 세션도 목록에서 고를 수 있다.</li>
+    <li><strong>이어서 하기.</strong> 목록에서 고른 <code>thread_id</code>의 최신 State를 읽어 대화·진행도·점수·리포트를 표시한다. 체크포인트가 아직 없으면 세션 목록의 회사·직무로 선택 안내를 표시한다. 다음 입력이 들어오면 같은 ID로 최신 메시지만 보내 <code>START</code>에서 새 턴을 시작한다.</li>
+  </ol>
+  <p class="muted"><code>END</code>는 한 턴의 종료다. 1~4라운드 답변은 채점과 다음 질문을 같은 턴에서 보여 주고, 5번째 답변은 채점과 최종 리포트를 같은 턴에서 보여 준다.</p>
+</section>
+
+
+<section class="panel" aria-labelledby="scenarios">
+  <h2 id="scenarios">입력으로 경로 따라가기</h2>
+  <ul>
+    <li>새 세션에서 “압박 면접으로 할래” → 첫 질문 표시. 진행 중에 “기술 면접으로 바꿔 줘” → 새 세션 안내.</li>
+    <li>2라운드 질문에 “잘 모르겠습니다” → 2라운드 채점 후 3라운드 질문 표시.</li>
+    <li>3라운드 질문을 받은 뒤 “결과 보여 줘” → 완료 2/5 안내. 이어서 보낸 답변은 3라운드에 채점.</li>
+    <li>3라운드 질문을 받은 뒤 “오늘 날씨 어때” → 짧게 응답. 다음 답변은 같은 3라운드 질문으로 채점.</li>
+    <li>5번째 답변 → 5번째 피드백과 최종 리포트 표시. 앱을 다시 열어 같은 세션에서 “결과 보여 줘”라고 하면 저장된 리포트 표시.</li>
+  </ul>
+</section>
+
+<footer>
+  <p>참고 문서 · <a href="https://docs.langchain.com/oss/python/langgraph/graph-api#conditional-edges">LangGraph 조건 분기</a> · <a href="https://docs.langchain.com/oss/python/langgraph/checkpointers">체크포인터와 thread_id</a></p>
+</footer>
+</main>
+</body>
+</html>
