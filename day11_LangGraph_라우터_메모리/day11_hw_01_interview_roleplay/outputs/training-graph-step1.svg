@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="625" viewBox="0 0 1000 625" role="img" aria-labelledby="title desc" xml:lang="ko">
+<title id="title">고객 응대 연습 트레이너 · 1단계 컴파일 그래프</title>
+<desc id="desc">입력 분류에서 고객 유형 선택, 대화 안내, 응대 채점, 결과 조회로 분기한다. 유형을 처음 확정하면 고객 발화로 이동한다. 고객 발화, 대화 안내, 응대 채점, 결과 조회는 자리 표시 노드이며 각 경로는 END로 끝난다.</desc>
+<defs>
+  <marker id="fixed" viewBox="0 0 10 10" markerWidth="7" markerHeight="7" refX="9" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#516770"/></marker>
+  <marker id="conditional" viewBox="0 0 10 10" markerWidth="7" markerHeight="7" refX="9" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#116d60"/></marker>
+</defs>
+<style>
+text{font-family:"Apple SD Gothic Neo","Malgun Gothic",sans-serif;fill:#183039}
+.heading{font-size:25px;font-weight:700}.node{font-size:18px;font-weight:700}.note{font-size:14px;fill:#415964}.edge-note{font-size:14px;fill:#116d60}
+.fixed,.conditional{fill:none;stroke-width:1.7;stroke-linejoin:round}
+.fixed{stroke:#516770;marker-end:url(#fixed)}
+.conditional{stroke:#116d60;stroke-dasharray:5 4;marker-end:url(#conditional)}
+</style>
+<rect width="1000" height="625" fill="#f3f7f6"/>
+<text x="34" y="46" class="heading">고객 응대 연습 트레이너 · 1단계</text>
+<text x="966" y="46" text-anchor="end" class="note">컴파일 결과 · 실선은 고정 연결 · 점선은 조건 분기</text>
+<path d="M34 65H966" stroke="#cad8da"/>
+<path data-from="__start__" data-to="입력 분류" class="fixed" d="M500 129 V153"/>
+<path data-from="고객 유형 선택" data-to="__end__" class="conditional" d="M57 295 H32 V557 H425"/>
+<text x="45" y="530" class="edge-note">확인 필요 · 이미 선택됨</text>
+<path data-from="고객 유형 선택" data-to="고객 발화" class="conditional" d="M147 320 V413"/>
+<text x="157" y="373" class="edge-note">처음 확정</text>
+<path data-from="입력 분류" data-to="결과 조회" class="conditional" d="M533 203 V228 H855 V270"/>
+<path data-from="입력 분류" data-to="고객 유형 선택" class="conditional" d="M467 203 V228 H147 V270"/>
+<path data-from="입력 분류" data-to="대화 안내" class="conditional" d="M489 203 V237 H385 V270"/>
+<path data-from="입력 분류" data-to="응대 채점" class="conditional" d="M511 203 V237 H620 V270"/>
+<path data-from="결과 조회" data-to="__end__" class="fixed" d="M855 320 V511 H555 V532"/>
+<path data-from="고객 발화" data-to="__end__" class="fixed" d="M147 463 V511 H475 V532"/>
+<path data-from="대화 안내" data-to="__end__" class="fixed" d="M385 320 V491 H497 V532"/>
+<path data-from="응대 채점" data-to="__end__" class="fixed" d="M620 320 V491 H535 V532"/>
+<g><rect x="410" y="79" width="180" height="50" rx="10" fill="#e2f2ec" stroke="#819c9c"/>
+<text x="500" y="110" text-anchor="middle" class="node">START</text>
+</g>
+<g><rect x="410" y="153" width="180" height="50" rx="10" fill="#e2f2ec" stroke="#819c9c"/>
+<text x="500" y="184" text-anchor="middle" class="node">입력 분류</text>
+</g>
+<g><rect x="57" y="270" width="180" height="50" rx="10" fill="#e2f2ec" stroke="#819c9c"/>
+<text x="147" y="301" text-anchor="middle" class="node">고객 유형 선택</text>
+</g>
+<g><rect x="295" y="270" width="180" height="50" rx="10" fill="#ffffff" stroke="#819c9c"/>
+<text x="385" y="293" text-anchor="middle" class="node">대화 안내</text>
+<text x="385" y="311" text-anchor="middle" class="note">자리 표시</text>
+</g>
+<g><rect x="530" y="270" width="180" height="50" rx="10" fill="#ffffff" stroke="#819c9c"/>
+<text x="620" y="293" text-anchor="middle" class="node">응대 채점</text>
+<text x="620" y="311" text-anchor="middle" class="note">자리 표시</text>
+</g>
+<g><rect x="765" y="270" width="180" height="50" rx="10" fill="#ffffff" stroke="#819c9c"/>
+<text x="855" y="293" text-anchor="middle" class="node">결과 조회</text>
+<text x="855" y="311" text-anchor="middle" class="note">자리 표시</text>
+</g>
+<g><rect x="57" y="413" width="180" height="50" rx="10" fill="#ffffff" stroke="#819c9c"/>
+<text x="147" y="436" text-anchor="middle" class="node">고객 발화</text>
+<text x="147" y="454" text-anchor="middle" class="note">자리 표시</text>
+</g>
+<g><rect x="425" y="532" width="180" height="50" rx="10" fill="#e2f2ec" stroke="#819c9c"/>
+<text x="515" y="563" text-anchor="middle" class="node">END</text>
+</g>
+</svg>

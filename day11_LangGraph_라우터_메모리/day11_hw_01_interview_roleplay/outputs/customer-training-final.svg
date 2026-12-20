@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="605" viewBox="0 0 1060 605" role="img" aria-labelledby="title desc" xml:lang="ko">
+<title id="title">고객 응대 연습 트레이너 · A안 최종 구조도</title>
+<desc id="desc">입력을 분류하고, 첫 고객 유형 선택이나 1~4회 채점 뒤에는 고객 발화로, 5회 채점 뒤에는 최종 리포트 생성으로 간다. 결과 요청과 잡담은 별도 경로로 이번 턴을 마친다.</desc>
+<style>
+text{font-family:"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+.connector,.condition{fill:none;stroke-width:1.8;stroke-linejoin:round}
+.connector{stroke:#586d70}.condition{stroke:#126e61;stroke-dasharray:5 4}
+.arrow{fill:#586d70}.arrow-cond{fill:#126e61}
+.box{fill:white;stroke:#9ab0b2;stroke-width:1.4}.core{fill:#e5f4ee;stroke:#126e61}
+.node-title{fill:#172e34;font-size:18px;font-weight:bold}.node-sub{fill:#435c64;font-size:14px}
+.edge-label{fill:#126e61;font-size:14.5px;font-weight:bold;paint-order:stroke fill;stroke:#fff;stroke-width:5px}
+</style>
+<rect width="1060" height="605" fill="#fff"/>
+<text x="25" y="37" font-size="23" font-weight="bold" fill="#172e34">고객 응대 연습 트레이너 · A안</text>
+<text x="1035" y="37" text-anchor="end" font-size="15" fill="#435c64">실선은 고정 연결 · 점선은 조건 분기</text>
+<g transform="translate(0 54)">
+<defs>
+  <marker id="flat-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="arrow" d="M0 0 L8 4 L0 8 Z"/></marker>
+  <marker id="flat-arrow-cond" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="arrow-cond" d="M0 0 L8 4 L0 8 Z"/></marker>
+</defs>
+<path class="connector" d="M530 57 V78" marker-end="url(#flat-arrow)"/>
+<path class="condition" d="M530 135 V163 H196 V220" marker-end="url(#flat-arrow-cond)"/>
+<path class="condition" d="M530 163 H679 V220" marker-end="url(#flat-arrow-cond)"/>
+<path class="condition" d="M679 163 H915 V220" marker-end="url(#flat-arrow-cond)"/>
+<path class="condition" d="M433 163 V220" marker-end="url(#flat-arrow-cond)"/>
+<path class="condition" d="M104 248 H42 V473"/>
+<path class="condition" d="M196 276 V363" marker-end="url(#flat-arrow-cond)"/>
+<path class="condition" d="M433 276 V310 H262 V363" marker-end="url(#flat-arrow-cond)"/>
+<path class="condition" d="M433 310 V363" marker-end="url(#flat-arrow-cond)"/>
+<path class="connector" d="M196 421 V473"/>
+<path class="connector" d="M433 421 V473"/>
+<path class="connector" d="M679 276 V473"/>
+<path class="connector" d="M915 276 V473"/>
+<path class="connector" d="M42 473 H915"/>
+<path class="connector" d="M530 473 V490" marker-end="url(#flat-arrow)"/>
+<rect class="box terminal" x="456" y="19" width="148" height="38" rx="19.0"/><text class="node-title" x="530.0" y="44.0" text-anchor="middle">START</text>
+<rect class="box " x="407" y="78" width="246" height="57" rx="10"/><text class="node-title" x="530.0" y="102" text-anchor="middle">입력 분류</text><text class="node-sub" x="530.0" y="123" text-anchor="middle">Jev · 입력의 의도</text>
+<rect class="box core" x="104" y="220" width="184" height="56" rx="10"/><text class="node-title" x="196.0" y="244" text-anchor="middle">고객 유형 선택</text><text class="node-sub" x="196.0" y="265" text-anchor="middle">Jev · 유형 하나 선택</text>
+<rect class="box " x="587" y="220" width="184" height="56" rx="10"/><text class="node-title" x="679.0" y="244" text-anchor="middle">결과 조회</text><text class="node-sub" x="679.0" y="265" text-anchor="middle">진행도 또는 저장된 결과</text>
+<rect class="box " x="823" y="220" width="184" height="56" rx="10"/><text class="node-title" x="915.0" y="244" text-anchor="middle">대화 안내</text><text class="node-sub" x="915.0" y="265" text-anchor="middle">잡담 또는 상태 안내</text>
+<text class="edge-label" x="196" y="196" text-anchor="middle">고객 유형 선택 요청</text>
+<text class="edge-label" x="433" y="196" text-anchor="middle">채점 가능한 응대</text>
+<text class="edge-label" x="679" y="196" text-anchor="middle">결과 요청</text>
+<text class="edge-label" x="915" y="196" text-anchor="middle">잡담 · 채점 불가</text>
+<rect class="box core" x="341" y="220" width="184" height="56" rx="10"/><text class="node-title" x="433.0" y="244" text-anchor="middle">응대 채점</text><text class="node-sub" x="433.0" y="265" text-anchor="middle">Solar · 점수와 피드백</text>
+<rect class="box core" x="104" y="363" width="184" height="58" rx="10"/><text class="node-title" x="196.0" y="387" text-anchor="middle">고객 발화</text><text class="node-sub" x="196.0" y="408" text-anchor="middle">Solar · 고객 발화 하나</text>
+<rect class="box core" x="341" y="363" width="184" height="58" rx="10"/><text class="node-title" x="433.0" y="387" text-anchor="middle">최종 리포트 생성</text><text class="node-sub" x="433.0" y="408" text-anchor="middle">점수 합산 · Solar 요약</text>
+<rect class="box terminal" x="456" y="490" width="148" height="38" rx="19.0"/><text class="node-title" x="530.0" y="515.0" text-anchor="middle">END</text>
+<text class="edge-label" x="52" y="298" text-anchor="start">보류·재선택</text>
+<text class="edge-label" x="208" y="328" text-anchor="start">선택 성공</text>
+<text class="edge-label" x="343" y="303" text-anchor="middle">채점 완료 1~4회</text>
+<text class="edge-label" x="445" y="341" text-anchor="start">채점 완료 5회</text>
+</g></svg>
