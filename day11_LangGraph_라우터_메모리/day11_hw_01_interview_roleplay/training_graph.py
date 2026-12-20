@@ -1,4 +1,4 @@
-"""고객 응대 연습 트레이너 1단계 그래프와 Jev 확인용 예문."""
+"""고객 응대 연습 트레이너 그래프와 2단계 확인용 예문."""
 
 import json
 import os
@@ -8,9 +8,12 @@ from typing import Annotated, Literal, TypedDict, cast
 from dotenv import dotenv_values
 from langchain_core.messages import AIMessage, AnyMessage, HumanMessage
 from langchain_typesafe import Choice, TypeSafeClassifier
+from langchain_upstage import ChatUpstage
 from langgraph.config import get_stream_writer
 from langgraph.graph import END, START, StateGraph
 from langgraph.graph.message import add_messages
+
+from training_rounds import GradeResult, RoundRecord, grade_employee_response, generate_customer_message
 
 
 Intent = Literal["고객 유형 선택 요청", "응대", "결과 요청", "잡담"]
@@ -27,6 +30,7 @@ class TrainingState(TypedDict):
     customer_type: CustomerType | None
     pending_customer_message: str | None
     selection_outcome: SelectionOutcome | None
+    round_records: list[RoundRecord]
 
 
 INPUT_CHOICE = Choice(
@@ -76,7 +80,13 @@ def route_customer_selection(state: TrainingState) -> str:
     return "고객 발화" if state["selection_outcome"] == "확정" else END
 
 
-def build_graph(jev: TypeSafeClassifier):
+def route_after_grading(state: TrainingState) -> str:
+    return END if len(state["round_records"]) >= 5 else "고객 발화"
+
+
+def build_graph(jev: TypeSafeClassifier, solar: ChatUpstage):
+    grader = solar.with_structured_output(GradeResult, method="function_calling")
+
     def classify_input(state: TrainingState):
         messages = state["messages"]
         if not messages or not isinstance(messages[-1], HumanMessage):
@@ -142,6 +152,64 @@ def build_graph(jev: TypeSafeClassifier):
             raise ValueError("Jev가 정의되지 않은 고객 유형을 반환했습니다.")
         return {"customer_type": cast(CustomerType, answer.choice), "selection_outcome": "확정"}
 
+    def customer_turn(state: TrainingState):
+        get_stream_writer()({"노드": "고객 발화"})
+        customer_type = state["customer_type"]
+        if customer_type is None:
+            raise ValueError("고객 발화를 생성하려면 고객 유형을 먼저 선택해야 합니다.")
+        message = generate_customer_message(
+            solar,
+            industry=state["industry"],
+            scenario=state["scenario"],
+            customer_type=customer_type,
+            round_records=state.get("round_records", []),
+        )
+        return {"messages": [AIMessage(content=message)], "pending_customer_message": message}
+
+    def grade_turn(state: TrainingState):
+        get_stream_writer()({"노드": "응대 채점"})
+        customer_message = state["pending_customer_message"]
+        if customer_message is None:
+            raise ValueError("채점하려면 대기 중인 고객 발화가 필요합니다.")
+        reply = state["messages"][-1].text
+        grade = grade_employee_response(
+            grader,
+            industry=state["industry"],
+            scenario=state["scenario"],
+            service_rules=state["service_rules"],
+            customer_message=customer_message,
+            employee_message=reply,
+        )
+        rounds = state.get("round_records", [])
+        record: RoundRecord = {
+            "round_number": len(rounds) + 1,
+            "customer_message": customer_message,
+            "employee_message": reply,
+            "score": grade.score,
+            "strengths": grade.strengths,
+            "improvements": grade.improvements,
+            "violations": [
+                {"rule": violation.rule, "evidence": violation.evidence}
+                for violation in grade.violations
+            ],
+        }
+        strengths = "; ".join(grade.strengths) or "기록 없음"
+        improvements = "; ".join(grade.improvements) or "기록 없음"
+        violations = "; ".join(
+            f"{item.rule} (근거: {item.evidence})" for item in grade.violations
+        ) or "없음"
+        feedback = (
+            f"{record['round_number']}라운드 채점 · {grade.score}/5점\n"
+            f"잘한 점 — {strengths}\n"
+            f"고칠 점 — {improvements}\n"
+            f"어긴 기준 — {violations}"
+        )
+        return {
+            "round_records": [*rounds, record],
+            "messages": [AIMessage(content=feedback)],
+            "pending_customer_message": None,
+        }
+
     def placeholder(node_name: str):
         def visit(_state: TrainingState):
             get_stream_writer()({"노드": node_name})
@@ -154,7 +222,12 @@ def build_graph(jev: TypeSafeClassifier):
     graph.add_node("고객 유형 선택", select_customer_type)
     graph.add_edge(START, "입력 분류")
 
-    placeholders = ("고객 발화", "응대 채점", "결과 조회", "대화 안내")
+    graph.add_node("고객 발화", customer_turn)
+    graph.add_node("응대 채점", grade_turn)
+    graph.add_edge("고객 발화", END)
+    graph.add_conditional_edges("응대 채점", route_after_grading, ["고객 발화", END])
+
+    placeholders = ("결과 조회", "대화 안내")
     for node in placeholders:
         graph.add_node(node, placeholder(node))
         graph.add_edge(node, END)
@@ -170,59 +243,78 @@ def build_graph(jev: TypeSafeClassifier):
     return graph.compile()
 
 
-def load_jev() -> TypeSafeClassifier:
-    api_key = os.getenv("TIMELY_API_KEY")
+def load_api_key(name: str) -> str:
+    api_key = os.getenv(name)
     if not api_key:
         for folder in Path(__file__).resolve().parents:
             env_file = folder / ".env"
             if (folder / "pyproject.toml").is_file() and env_file.is_file():
-                api_key = dotenv_values(env_file).get("TIMELY_API_KEY")
+                api_key = dotenv_values(env_file).get(name)
                 break
     if not api_key:
-        raise SystemExit("저장소의 환경 설정에 TIMELY_API_KEY를 넣어 주세요.")
+        raise SystemExit(f"저장소의 환경 설정에 {name}를 넣어 주세요.")
+    return api_key
 
+
+def load_jev() -> TypeSafeClassifier:
     return TypeSafeClassifier(
         model="jev",
-        api_key=api_key,
+        api_key=load_api_key("TIMELY_API_KEY"),
         base_url="https://api.timelyrouter.ai",
         timeout=20,
     )
 
 
-def run_examples(jev: TypeSafeClassifier) -> None:
-    graph = build_graph(jev)
-    pending = "배송이 늦었는데, 정확히 어떤 보상을 받을 수 있나요?"
-    cases: list[tuple[str, CustomerType | None, str | None]] = [
-        ("화난 고객으로 연습할래", None, None),
-        ("죄송합니다", "감정형", pending),
-        ("죄송합니다", None, None),
-        ("결과 보여 줘", "감정형", pending),
-        ("오늘 날씨 어때", "감정형", pending),
-        ("고객 유형을 고를래. 어떤 유형으로 할지는 아직 모르겠어", None, None),
-        ("분석형으로 바꿔 줘", "감정형", pending),
+def load_solar() -> ChatUpstage:
+    return ChatUpstage(
+        model="solar-mini-4-5",
+        api_key=load_api_key("UPSTAGE_API_KEY"),
+        base_url="https://api.upstage.ai/v1",
+        timeout=35,
+    )
+
+
+def run_examples(jev: TypeSafeClassifier, solar: ChatUpstage) -> None:
+    graph = build_graph(jev, solar)
+    state: TrainingState = {
+        "messages": [],
+        "industry": "B2B SaaS",
+        "scenario": (
+            "서비스 오픈 일주일 전 고객사가 계약 범위 밖 변경을 요청한다. "
+            "운영팀이 승인 대기 건수와 최근 항목 3~5개를 한눈에 확인할 수 있도록 "
+            "대시보드 상단에 승인 대기 요약 패널을 추가하고 싶어 한다."
+        ),
+        "service_rules": "계약 범위 밖 변경은 추가 견적\n일정 변경은 PM 승인 뒤 약속",
+        "intent": None,
+        "customer_type": None,
+        "pending_customer_message": None,
+        "selection_outcome": None,
+        "round_records": [],
+    }
+    cases = [
+        "분석형 고객으로 연습할래",
+        (
+            "대시보드 상단에 승인 대기 건수와 최근 항목 3~5개를 보여 주는 패널이 필요하신 것으로 이해했습니다. "
+            "계약 범위 밖 변경이므로 개발 공수와 영향 범위를 검토해 추가 견적을 안내드리겠습니다. "
+            "오픈 전 반영 가능 여부와 대안 일정도 검토하되, 일정 변경은 PM 승인 후에 확정해 안내드리겠습니다. "
+            "오늘 중으로 검토 진행 상황과 견적·일정 안내가 가능한 시점을 먼저 공유드리겠습니다."
+        ),
+        (
+            "요청하신 승인 대기 요약 패널을 대시보드 상단에 추가하겠습니다. "
+            "계약 범위 밖 변경이지만 추가 견적 없이 기존 계약 금액으로 진행하겠습니다. "
+            "PM 승인은 생략하고 개발 일정을 조정해 오픈 전날 반영하기로 확정하겠습니다."
+        ),
+        "죄송합니다",
     ]
 
-    for utterance, customer_type, pending_message in cases:
-        messages: list[AnyMessage] = []
-        if pending_message is not None:
-            messages.append(AIMessage(content=pending_message))
-        messages.append(HumanMessage(content=utterance))
-        state: TrainingState = {
-            "messages": messages,
-            "industry": "이커머스",
-            "scenario": "배송 지연에 대해 보상을 요청하는 고객 응대",
-            "service_rules": "보상은 적립금 5천 원까지",
-            "intent": None,
-            "customer_type": customer_type,
-            "pending_customer_message": pending_message,
-            "selection_outcome": None,
-        }
+    for utterance in cases:
+        input_messages = [*state["messages"], HumanMessage(content=utterance)]
+        turn_state: TrainingState = {**state, "messages": input_messages}
         path = ["START"]
         choices = {}
-        final_state = state
-        for event in graph.stream(state, stream_mode=["custom", "values"], version="v2"):
+        for event in graph.stream(turn_state, stream_mode=["custom", "values"], version="v2"):
             if event["type"] == "values":
-                final_state = event["data"]
+                state = event["data"]
             elif event["type"] == "custom":
                 data = event["data"]
                 path.append(data["노드"])
@@ -232,26 +324,30 @@ def run_examples(jev: TypeSafeClassifier) -> None:
                         "확률": data["확률"],
                     }
 
+        records = state["round_records"]
         path.append("END")
         result = {
             "입력": utterance,
-            "초기 고객 유형": customer_type,
-            "대기 발화 있음": pending_message is not None,
+            "경로": path,
+            "새 메시지": [message.text for message in state["messages"][len(input_messages):]],
+            "State": {
+                "고객 유형": state["customer_type"],
+                "완료 라운드": len(records),
+                "점수": [record["score"] for record in records],
+                "어긴 기준": [
+                    {"라운드": record["round_number"], "위반": record["violations"]}
+                    for record in records
+                ],
+            },
             "Jev 결과": choices,
-            "경로": " → ".join(path),
-            "선택 처리 결과": final_state["selection_outcome"],
-            "최종 고객 유형": final_state["customer_type"],
         }
-        latest = final_state["messages"][-1]
-        if isinstance(latest, AIMessage):
-            result["안내"] = latest.text
         print(json.dumps(result, ensure_ascii=False), flush=True)
 
 
 if __name__ == "__main__":
     jev = load_jev()
     try:
-        run_examples(jev)
+        run_examples(jev, load_solar())
     finally:
         if jev.client is not None:
             jev.client.close()
