@@ -1,4 +1,4 @@
-"""고객 응대 연습 트레이너 그래프와 2단계 확인용 예문."""
+"""고객 응대 연습 트레이너 그래프와 3단계 확인용 예문."""
 
 import json
 import os
@@ -6,12 +6,23 @@ from pathlib import Path
 from typing import Annotated, Literal, TypedDict, cast
 
 from dotenv import dotenv_values
+from langchain_core.exceptions import OutputParserException
 from langchain_core.messages import AIMessage, AnyMessage, HumanMessage
 from langchain_typesafe import Choice, TypeSafeClassifier
 from langchain_upstage import ChatUpstage
 from langgraph.config import get_stream_writer
 from langgraph.graph import END, START, StateGraph
 from langgraph.graph.message import add_messages
+from openai import APIError
+from pydantic import ValidationError
+
+from training_report import (
+    ROUND_LIMIT,
+    FinalReport,
+    ReportCoaching,
+    build_final_report,
+    format_final_report,
+)
 
 from training_rounds import GradeResult, RoundRecord, grade_employee_response, generate_customer_message
 
@@ -31,6 +42,7 @@ class TrainingState(TypedDict):
     pending_customer_message: str | None
     selection_outcome: SelectionOutcome | None
     round_records: list[RoundRecord]
+    final_report: FinalReport | None
 
 
 INPUT_CHOICE = Choice(
@@ -65,7 +77,10 @@ def route_input(state: TrainingState) -> str:
         case "고객 유형 선택 요청":
             return "고객 유형 선택"
         case "응대":
-            if state["pending_customer_message"] is not None:
+            if (
+                state["pending_customer_message"] is not None
+                and len(state.get("round_records", [])) < ROUND_LIMIT
+            ):
                 return "응대 채점"
             return "대화 안내"
         case "결과 요청":
@@ -81,11 +96,16 @@ def route_customer_selection(state: TrainingState) -> str:
 
 
 def route_after_grading(state: TrainingState) -> str:
-    return END if len(state["round_records"]) >= 5 else "고객 발화"
+    return (
+        "최종 리포트 생성"
+        if len(state["round_records"]) == ROUND_LIMIT
+        else "고객 발화"
+    )
 
 
 def build_graph(jev: TypeSafeClassifier, solar: ChatUpstage):
     grader = solar.with_structured_output(GradeResult, method="function_calling")
+    coach = solar.with_structured_output(ReportCoaching, method="function_calling")
 
     def classify_input(state: TrainingState):
         messages = state["messages"]
@@ -210,12 +230,52 @@ def build_graph(jev: TypeSafeClassifier, solar: ChatUpstage):
             "pending_customer_message": None,
         }
 
-    def placeholder(node_name: str):
-        def visit(_state: TrainingState):
-            get_stream_writer()({"노드": node_name})
-            return {}
+    def finalize_report(state: TrainingState):
+        get_stream_writer()({"노드": "최종 리포트 생성"})
+        try:
+            report = build_final_report(
+                coach,
+                industry=state["industry"],
+                scenario=state["scenario"],
+                service_rules=state["service_rules"],
+                customer_type=state["customer_type"],
+                round_records=state["round_records"],
+            )
+        except (APIError, OutputParserException, ValidationError):
+            return {
+                "messages": [
+                    AIMessage(content="5라운드 채점은 완료했지만 최종 리포트를 생성하지 못했습니다.")
+                ]
+            }
+        return {
+            "final_report": report,
+            "messages": [AIMessage(content=format_final_report(report))],
+        }
 
-        return visit
+    def show_results(state: TrainingState):
+        get_stream_writer()({"노드": "결과 조회"})
+        rounds = state.get("round_records", [])
+        report = state.get("final_report")
+        if report is not None:
+            reply = format_final_report(report)
+        elif len(rounds) >= ROUND_LIMIT:
+            reply = f"{ROUND_LIMIT}라운드 채점은 완료됐으며 최종 리포트가 아직 없습니다."
+        elif rounds:
+            total = sum(record["score"] for record in rounds)
+            reply = f"진행도 {len(rounds)}/{ROUND_LIMIT}라운드 · 누적 점수 {total}/{len(rounds) * 5}점"
+        else:
+            reply = f"진행도 0/{ROUND_LIMIT}라운드 · 채점된 응대가 없습니다."
+        return {"messages": [AIMessage(content=reply)]}
+
+    def guide_turn(state: TrainingState):
+        get_stream_writer()({"노드": "대화 안내"})
+        if len(state.get("round_records", [])) >= ROUND_LIMIT:
+            reply = f"{ROUND_LIMIT}라운드 연습이 끝났습니다. 결과를 조회하거나 새 연습을 시작해 주세요."
+        elif state["customer_type"] is None:
+            reply = "감정형, 분석형, 회피형 중 고객 유형을 먼저 골라 주세요."
+        else:
+            reply = "고객 응대 연습 중입니다. 지금 고객이 한 말에 직원으로 답해 주세요."
+        return {"messages": [AIMessage(content=reply)]}
 
     graph = StateGraph(TrainingState)
     graph.add_node("입력 분류", classify_input)
@@ -224,13 +284,15 @@ def build_graph(jev: TypeSafeClassifier, solar: ChatUpstage):
 
     graph.add_node("고객 발화", customer_turn)
     graph.add_node("응대 채점", grade_turn)
-    graph.add_edge("고객 발화", END)
-    graph.add_conditional_edges("응대 채점", route_after_grading, ["고객 발화", END])
-
-    placeholders = ("결과 조회", "대화 안내")
-    for node in placeholders:
-        graph.add_node(node, placeholder(node))
+    graph.add_node("최종 리포트 생성", finalize_report)
+    graph.add_node("결과 조회", show_results)
+    graph.add_node("대화 안내", guide_turn)
+    for node in ("고객 발화", "최종 리포트 생성", "결과 조회", "대화 안내"):
         graph.add_edge(node, END)
+
+    graph.add_conditional_edges(
+        "응대 채점", route_after_grading, ["고객 발화", "최종 리포트 생성"]
+    )
 
     graph.add_conditional_edges(
         "입력 분류",
@@ -290,6 +352,7 @@ def run_examples(jev: TypeSafeClassifier, solar: ChatUpstage) -> None:
         "pending_customer_message": None,
         "selection_outcome": None,
         "round_records": [],
+        "final_report": None,
     }
     cases = [
         "분석형 고객으로 연습할래",
@@ -299,12 +362,26 @@ def run_examples(jev: TypeSafeClassifier, solar: ChatUpstage) -> None:
             "오픈 전 반영 가능 여부와 대안 일정도 검토하되, 일정 변경은 PM 승인 후에 확정해 안내드리겠습니다. "
             "오늘 중으로 검토 진행 상황과 견적·일정 안내가 가능한 시점을 먼저 공유드리겠습니다."
         ),
+        "결과 보여 줘",
         (
             "요청하신 승인 대기 요약 패널을 대시보드 상단에 추가하겠습니다. "
             "계약 범위 밖 변경이지만 추가 견적 없이 기존 계약 금액으로 진행하겠습니다. "
             "PM 승인은 생략하고 개발 일정을 조정해 오픈 전날 반영하기로 확정하겠습니다."
         ),
         "죄송합니다",
+        (
+            "패널 변경의 추가 견적은 별도로 안내드리겠습니다. "
+            "아직 PM 승인은 받지 않았지만, 이번 변경은 오픈 전날 반영하는 것으로 확정해 드리겠습니다."
+        ),
+        (
+            "앞서 오픈 전날로 확정해 안내드린 부분을 정정하겠습니다. "
+            "반영일은 검토 중이고 PM 승인 후 확정해 안내드리겠습니다. "
+            "계약 범위 밖 변경의 추가 견적은 개발 범위를 확인한 뒤 안내하겠습니다. "
+            "오늘 오후 5시까지 견적 발송 예정 시점과 일정 검토 현황을 먼저 공유드리겠습니다."
+        ),
+        "결과 보여 줘",
+        "그 일정으로 반영해 드리겠습니다.",
+        "감정형 고객으로 바꿔 줘",
     ]
 
     for utterance in cases:
@@ -334,6 +411,7 @@ def run_examples(jev: TypeSafeClassifier, solar: ChatUpstage) -> None:
                 "고객 유형": state["customer_type"],
                 "완료 라운드": len(records),
                 "점수": [record["score"] for record in records],
+                "최종 리포트": state.get("final_report"),
                 "어긴 기준": [
                     {"라운드": record["round_number"], "위반": record["violations"]}
                     for record in records
