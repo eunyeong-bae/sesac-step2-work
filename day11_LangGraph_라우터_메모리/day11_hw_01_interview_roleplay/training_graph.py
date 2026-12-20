@@ -13,6 +13,7 @@ from langchain_upstage import ChatUpstage
 from langgraph.config import get_stream_writer
 from langgraph.graph import END, START, StateGraph
 from langgraph.graph.message import add_messages
+from langgraph.types import Checkpointer
 from openai import APIError
 from pydantic import ValidationError
 
@@ -103,7 +104,9 @@ def route_after_grading(state: TrainingState) -> str:
     )
 
 
-def build_graph(jev: TypeSafeClassifier, solar: ChatUpstage):
+def build_graph(
+    jev: TypeSafeClassifier, solar: ChatUpstage, *, checkpointer: Checkpointer = None
+):
     grader = solar.with_structured_output(GradeResult, method="function_calling")
     coach = solar.with_structured_output(ReportCoaching, method="function_calling")
 
@@ -302,7 +305,7 @@ def build_graph(jev: TypeSafeClassifier, solar: ChatUpstage):
     graph.add_conditional_edges(
         "고객 유형 선택", route_customer_selection, ["고객 발화", END]
     )
-    return graph.compile()
+    return graph.compile(checkpointer=checkpointer)
 
 
 def load_api_key(name: str) -> str:
@@ -336,17 +339,12 @@ def load_solar() -> ChatUpstage:
     )
 
 
-def run_examples(jev: TypeSafeClassifier, solar: ChatUpstage) -> None:
-    graph = build_graph(jev, solar)
-    state: TrainingState = {
+def make_initial_state(industry: str, scenario: str, service_rules: str) -> TrainingState:
+    return {
         "messages": [],
-        "industry": "B2B SaaS",
-        "scenario": (
-            "서비스 오픈 일주일 전 고객사가 계약 범위 밖 변경을 요청한다. "
-            "운영팀이 승인 대기 건수와 최근 항목 3~5개를 한눈에 확인할 수 있도록 "
-            "대시보드 상단에 승인 대기 요약 패널을 추가하고 싶어 한다."
-        ),
-        "service_rules": "계약 범위 밖 변경은 추가 견적\n일정 변경은 PM 승인 뒤 약속",
+        "industry": industry,
+        "scenario": scenario,
+        "service_rules": service_rules,
         "intent": None,
         "customer_type": None,
         "pending_customer_message": None,
@@ -354,6 +352,17 @@ def run_examples(jev: TypeSafeClassifier, solar: ChatUpstage) -> None:
         "round_records": [],
         "final_report": None,
     }
+
+
+def run_examples(jev: TypeSafeClassifier, solar: ChatUpstage) -> None:
+    graph = build_graph(jev, solar)
+    state = make_initial_state(
+        "B2B SaaS",
+        "서비스 오픈 일주일 전 고객사가 계약 범위 밖 변경을 요청한다. "
+        "운영팀이 승인 대기 건수와 최근 항목 3~5개를 한눈에 확인할 수 있도록 "
+        "대시보드 상단에 승인 대기 요약 패널을 추가하고 싶어 한다.",
+        "계약 범위 밖 변경은 추가 견적\n일정 변경은 PM 승인 뒤 약속",
+    )
     cases = [
         "분석형 고객으로 연습할래",
         (
