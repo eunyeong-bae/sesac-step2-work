@@ -75,14 +75,14 @@ def classification_context(messages):
     return "최근 대화:\n" + ("\n".join(lines) or "(없음)") + f"\n현재 사용자 요청: {conversation[-1].content}"
 
 
-def build_graph(tools, checkpointer, jev, llm, alert_channel_id):
+def build_graph(tools, checkpointer, jev, llm, alert_channel_id, guild_id):
     """허용한 도구와 부모 체크포인터로 선택된 네 비서를 연결합니다."""
     allowed = select_tools(tools)
     prompt = f"""당신은 디스코드 스터디 비서입니다. 오늘은 {date.today().isoformat()}입니다.
 사용자 요청과 앞 대화를 참고하고 대상이 불분명하면 질문합니다. 도구 결과에 없는 내용을 꾸며내지 마세요.
 할 일 변경은 승인 결과를 기다리며 거절되면 재시도하지 않습니다. 디스코드 메시지만 삭제해 달라는 요청은 도구를 호출하거나 추가 정보를 묻지 말고 '디스코드 메시지 삭제 도구가 없어 삭제할 수 없습니다.'라고 바로 답합니다. 실제 하지 않은 확인이나 실패를 주장하지 않습니다.
-채널 ID는 채널 목록으로 확인합니다. 알림 채널 ID는 {alert_channel_id}입니다.
-채널 메시지를 읽어 요약할 때는 읽은 메시지에 👀 반응을 답니다. 승인 거절된 작업은 다시 실행하지 마세요."""
+연습 서버(길드) ID는 {guild_id}입니다. 채널 이름을 ID로 바꿀 때 이 서버 ID로 채널 목록을 조회합니다. 알림 채널 ID는 {alert_channel_id}입니다.
+채널 메시지를 읽어 요약할 때는 읽은 메시지에 👀 반응을 답니다. 사용자가 요약의 줄 수를 지정하면 정확히 그 줄 수로 핵심 내용을 묶어 답합니다. 승인 거절된 작업은 다시 실행하지 마세요."""
 
     def make_agent(names):
         chosen = [item for item in allowed if item.name in names]
@@ -136,5 +136,5 @@ async def open_graph(todo_db=None, checkpoint_db=CHECKPOINT_DB, tool_transform=N
         tools = await adapter.list_tools()
         if tool_transform:
             tools = tool_transform(tools, values["DISCORD_ALERT_CHANNEL_ID"])
-        graph = build_graph(tools, AsyncSqliteSaver(conn), jev, llm, values["DISCORD_ALERT_CHANNEL_ID"])
+        graph = build_graph(tools, AsyncSqliteSaver(conn), jev, llm, values["DISCORD_ALERT_CHANNEL_ID"], discord["env"]["DISCORD_ALLOWED_GUILDS"])
         yield graph, group, values["DISCORD_ALERT_CHANNEL_ID"]
