@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="560" viewBox="0 0 1320 560" role="img" aria-labelledby="title desc">
+  <title id="title">최종 선택한 디스코드 비서 그래프 구조</title>
+  <desc id="desc">START에서 분류로 이동한다. 분류 결과에 따라 일정 비서, 디스코드 비서, 일정·알림 비서, 일반 대화 중 하나를 거쳐 END로 간다.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#527081"/></marker>
+    <style>
+      text { font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; fill: #183343; text-anchor: middle; }
+      .title { font-size: 25px; font-weight: 700; }
+      .node { fill:#fff; stroke:#9ebbc9; stroke-width:2; }
+      .router { fill:#e2f0f8; stroke:#6297b3; stroke-width:2; }
+      .mix { fill:#e6f7f1; stroke:#58a38f; stroke-width:2; }
+      .terminal { fill:#e8eff3; stroke:#a9c0cc; stroke-width:1.5; }
+      .name { font-size:20px; font-weight:700; }
+      .detail { font-size:15px; fill:#4b6879; }
+      .edge { fill:none; stroke:#527081; stroke-width:2; marker-end:url(#arrow); }
+      .label { font-size:14px; font-weight:600; fill:#3a5b6d; }
+    </style>
+  </defs>
+  <rect width="1320" height="560" fill="#f7fafc"/>
+  <text class="title" x="660" y="37">최종 선택한 그래프 구조</text>
+
+  <path class="edge" d="M660 104 V135"/>
+  <path class="edge" d="M660 207 V225 H165 V279"/>
+  <path class="edge" d="M660 207 V225 H495 V279"/>
+  <path class="edge" d="M660 207 V225 H825 V279"/>
+  <path class="edge" d="M660 207 V225 H1155 V279"/>
+  <path class="edge" d="M165 380 V416 H660 V447"/>
+  <path class="edge" d="M495 380 V416 H660 V447"/>
+  <path class="edge" d="M825 380 V416 H660 V447"/>
+  <path class="edge" d="M1155 380 V416 H660 V447"/>
+
+  <rect class="terminal" x="606" y="68" width="108" height="36" rx="18"/>
+  <text class="name" x="660" y="92" style="font-size:15px">START</text>
+  <rect class="router" x="540" y="136" width="240" height="71" rx="12"/>
+  <text class="name" x="660" y="164">분류</text>
+  <text class="detail" x="660" y="189">Jev Choice로 유형 선택</text>
+
+  <text class="label" x="165" y="258">일정·할 일</text>
+  <text class="label" x="495" y="258">디스코드</text>
+  <text class="label" x="825" y="258">일정과 디스코드 함께</text>
+  <text class="label" x="1155" y="258">일반 대화</text>
+  <rect class="node" x="37" y="280" width="256" height="100" rx="12"/>
+  <text class="name" x="165" y="318">일정 비서</text>
+  <text class="detail" x="165" y="346">할 일 · 공휴일</text>
+  <rect class="node" x="367" y="280" width="256" height="100" rx="12"/>
+  <text class="name" x="495" y="318">디스코드 비서</text>
+  <text class="detail" x="495" y="346">읽기 · 요약 · 반응 · 전송</text>
+  <rect class="mix" x="697" y="280" width="256" height="100" rx="12"/>
+  <text class="name" x="825" y="318">일정·알림 비서</text>
+  <text class="detail" x="825" y="346">일정과 디스코드 함께 처리</text>
+  <rect class="node" x="1027" y="280" width="256" height="100" rx="12"/>
+  <text class="name" x="1155" y="318">일반 대화</text>
+  <text class="detail" x="1155" y="346">도구 없이 답변</text>
+
+  <rect class="terminal" x="606" y="448" width="108" height="36" rx="18"/>
+  <text class="name" x="660" y="472" style="font-size:15px">END</text>
+  <text class="detail" x="660" y="531">분류 결과에 따라 네 유형 중 하나를 선택합니다.</text>
+</svg>
