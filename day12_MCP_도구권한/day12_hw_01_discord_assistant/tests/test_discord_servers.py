@@ -60,7 +60,8 @@ async def main():
             print(f"=== 두 서버의 도구 ({len(tools)}개) ===")
             for tool in tools:
                 hint = tool.annotations.read_only_hint if tool.annotations else None
-                print(f"{tool.name}: readOnlyHint={hint}")
+                destructive = tool.annotations.destructive_hint if tool.annotations else None
+                print(f"{tool.name}: readOnlyHint={hint}, destructiveHint={destructive}")
             assert all(tool.name.startswith(("assistant_", "discord_")) for tool in tools)
             assert any(tool.name.startswith("assistant_") for tool in tools)
             assert any(tool.name.startswith("discord_") for tool in tools)
