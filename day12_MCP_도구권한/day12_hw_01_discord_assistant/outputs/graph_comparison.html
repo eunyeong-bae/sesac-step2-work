@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>디스코드 미니 비서 · 그래프 구조 비교</title>
+  <style>
+    :root { color-scheme: light; --ink:#172d3b; --muted:#50677a; --paper:#f5f8fb; --line:#cbdbe5; --blue:#175b87; --teal:#087b72; --yellow:#fff1bd; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); font-family:"Apple SD Gothic Neo","Malgun Gothic",sans-serif; line-height:1.65; }
+    .wrap { max-width:1220px; margin:auto; padding:42px 28px 64px; }
+    header { display:flex; align-items:end; justify-content:space-between; gap:30px; border-bottom:2px solid var(--ink); padding-bottom:23px; }
+    h1 { margin:0; font-size:clamp(28px,4vw,44px); letter-spacing:-.045em; line-height:1.2; }
+    header p { color:var(--muted); margin:12px 0 0; max-width:670px; }
+    .status { flex:none; color:#07584f; background:#d8f0eb; font-size:14px; font-weight:700; padding:9px 14px; border-radius:8px; }
+    .intro { display:grid; grid-template-columns:1fr 1fr; gap:24px; padding:23px 0 27px; color:var(--muted); font-size:15px; }
+    .intro p { margin:0; }
+    .compare { display:grid; grid-template-columns:1fr 1fr; gap:20px; align-items:start; }
+    article { background:white; border:1px solid var(--line); border-top:5px solid var(--blue); border-radius:4px; overflow:hidden; }
+    article.chosen { border-top-color:var(--teal); }
+    .heading { padding:23px 24px 17px; border-bottom:1px solid #e4edf2; }
+    .heading h2 { margin:0; font-size:23px; letter-spacing:-.03em; }
+    .heading p { margin:6px 0 0; color:var(--muted); font-size:14px; }
+    .badge { display:inline-block; vertical-align:middle; color:#07584f; background:#d8f0eb; padding:2px 8px; margin-left:5px; border-radius:4px; font-size:12px; }
+    .flow { padding:24px; background:#f8fbfd; }
+    .start, .end { background:#e2edf3; color:#314f61; width:max-content; border-radius:20px; padding:4px 16px; margin:auto; font-size:12px; font-weight:800; letter-spacing:.03em; }
+    .line { width:2px; height:15px; margin:auto; background:#a4bdcc; }
+    .classify { text-align:center; background:#dcebf6; color:#164e72; border:1px solid #9dbed3; border-radius:6px; padding:8px; font-weight:750; }
+    .branch { display:grid; gap:7px; }
+    .node { display:flex; align-items:center; gap:10px; min-height:48px; background:white; border:1px solid #cbdbe5; border-left:4px solid #96b2c3; border-radius:5px; padding:8px 12px; }
+    .node strong { min-width:106px; font-size:14px; }
+    .node span { color:var(--muted); font-size:12.5px; }
+    .mix { border-left-color:var(--teal); background:#effaf7; }
+    .flow-note { text-align:center; margin:14px 0 0; color:var(--muted); font-size:12px; }
+    .details { padding:20px 24px 24px; }
+    .example { background:#fff7dc; border-left:3px solid #d4a933; padding:11px 13px; margin:0 0 18px; font-size:14px; }
+    .example strong { display:block; color:#705619; font-size:12px; margin-bottom:2px; }
+    .proscons { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+    h3 { margin:0 0 6px; font-size:14px; }
+    ul { margin:0; padding-left:18px; color:var(--muted); font-size:14px; }
+    li + li { margin-top:5px; }
+    .bottom { margin-top:22px; padding:24px 27px; background:#e4f1f2; border-left:5px solid var(--teal); }
+    .bottom h2 { margin:0 0 8px; font-size:19px; }
+    .bottom p { margin:5px 0; font-size:14px; max-width:90ch; }
+    .bottom small { display:block; color:var(--muted); margin-top:10px; }
+    .common { margin-top:20px; padding:18px 2px 0; color:var(--muted); font-size:14px; }
+    .common strong { color:var(--ink); }
+    @media(max-width:850px) { .compare { grid-template-columns:1fr; } header { align-items:start; flex-direction:column; gap:14px; } .intro { grid-template-columns:1fr; gap:10px; } }
+    @media(max-width:480px) { .wrap { padding:26px 16px 40px; } .flow,.heading,.details { padding-left:16px; padding-right:16px; } .proscons { grid-template-columns:1fr; } .node { align-items:flex-start; flex-direction:column; gap:1px; } }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div><h1>비서는 어떻게<br>요청을 나눌까?</h1><p>디스코드 미니 비서의 그래프 구조 두 가지를 비교합니다. 분류 뒤에는 해당하는 비서 노드 하나만 실행합니다.</p></div>
+      <div class="status">현재 선택: 안 2</div>
+    </header>
+    <section class="intro" aria-label="비교 안내">
+      <p><strong>공통 흐름</strong> &nbsp; Jev가 요청을 분류하고, 선택된 비서가 필요한 도구를 사용해 답합니다.</p>
+      <p><strong>가장 큰 차이</strong> &nbsp; 할 일과 디스코드를 함께 쓰는 요청에 별도 비서를 둘지입니다.</p>
+    </section>
+    <section class="compare" aria-label="그래프 구조 비교">
+      <article>
+        <div class="heading"><h2>안 1 · 세 유형으로 나누기</h2><p>혼합 요청은 일정 비서가 함께 처리합니다.</p></div>
+        <div class="flow" aria-label="시작에서 분류 후 세 비서 중 하나를 거쳐 종료">
+          <div class="start">START</div><div class="line"></div><div class="classify">Jev 요청 분류</div><div class="line"></div>
+          <div class="branch">
+            <div class="node"><strong>일정 비서</strong><span>할 일 · 공휴일 · 필요한 경우 알림 전송</span></div>
+            <div class="node"><strong>디스코드 비서</strong><span>메시지 조회 · 요약 · 반응 · 전송</span></div>
+            <div class="node"><strong>일반 대화</strong><span>도구 없이 답변</span></div>
+          </div><div class="line"></div><div class="end">END</div>
+          <p class="flow-note">세 갈래 중 하나를 선택하고 처리가 끝나면 종료</p>
+        </div>
+        <div class="details"><p class="example"><strong>혼합 요청은 어디로?</strong>“오늘 할 일 추천해서 알림 채널에 보내 줘” → 일정 비서</p>
+          <div class="proscons"><div><h3>좋은 점</h3><ul><li>분류와 비서 노드가 적어 이해하기 쉽습니다.</li><li>살펴볼 분기와 안내문이 적습니다.</li></ul></div><div><h3>생각할 점</h3><ul><li>일정 비서에도 디스코드 전송 도구가 필요합니다.</li><li>복합 요청의 분류 기준을 정해야 합니다.</li></ul></div></div>
+        </div>
+      </article>
+      <article class="chosen">
+        <div class="heading"><h2>안 2 · 혼합 요청 분리 <span class="badge">현재 선택</span></h2><p>일정과 디스코드를 함께 다루는 비서를 둡니다.</p></div>
+        <div class="flow" aria-label="시작에서 분류 후 네 비서 중 하나를 거쳐 종료">
+          <div class="start">START</div><div class="line"></div><div class="classify">Jev 요청 분류</div><div class="line"></div>
+          <div class="branch">
+            <div class="node"><strong>일정 비서</strong><span>할 일 · 공휴일</span></div>
+            <div class="node"><strong>디스코드 비서</strong><span>메시지 조회 · 요약 · 반응 · 전송</span></div>
+            <div class="node mix"><strong>일정·알림 비서</strong><span>할 일과 디스코드 작업을 함께 처리</span></div>
+            <div class="node"><strong>일반 대화</strong><span>도구 없이 답변</span></div>
+          </div><div class="line"></div><div class="end">END</div>
+          <p class="flow-note">네 갈래 중 하나를 선택하고 처리가 끝나면 종료</p>
+        </div>
+        <div class="details"><p class="example"><strong>혼합 요청은 어디로?</strong>“오늘 할 일 추천해서 알림 채널에 보내 줘” → 일정·알림 비서</p>
+          <div class="proscons"><div><h3>좋은 점</h3><ul><li>혼합 요청의 역할과 도구 구성이 직관적입니다.</li><li>각 비서가 담당할 일을 나누기 쉽습니다.</li></ul></div><div><h3>생각할 점</h3><ul><li>분류 선택지와 검증할 노드가 하나 늘어납니다.</li><li>비슷한 요청을 Jev가 잘 구분하는지 시험해야 합니다.</li></ul></div></div>
+        </div>
+      </article>
+    </section>
+    <section class="bottom"><h2>선택한 안을 확인하는 다음 단계</h2><p>혼합 요청을 별도로 다루는 <strong>안 2</strong>를 우선 선택했습니다. Jev에 대표 요청과 앞 대화에 이어지는 표현을 넣어 선택 결과와 확률을 확인합니다.</p><p>분류가 기대와 다르면 선택지 설명을 다듬거나 안 1을 포함해 구조를 다시 검토합니다.</p><small>노드가 더 많아도 이 구조에서는 요청마다 선택된 비서 노드 하나만 실행합니다.</small></section>
+    <div class="common"><strong>두 안의 공통 권한 정책</strong> &nbsp; 할 일 변경은 승인 후 실행합니다. 알림 채널 전송은 바로 실행하고 다른 채널 전송은 승인받습니다. 메시지 삭제 도구는 비서에게 넘기지 않습니다. 승인 처리는 비서 내부 미들웨어가 담당하며, 위 그림에는 바깥 그래프의 노드만 표시했습니다.</div>
+  </main>
+</body>
+</html>
