@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "assistant": {
+      "command": "uv",
+      "args": ["run", "python", "assistant_server.py"]
+    },
+    "discord": {
+      "command": "npx",
+      "args": ["-y", "@pasympa/discord-mcp@2.7.1", "--toolsets", "discovery,messages"],
+      "env": {
+        "DISCORD_GUILD_MEMBERS": "false",
+        "DISCORD_ALLOWED_GUILDS": "1584540100921004143"
+      }
+    }
+  }
+}
