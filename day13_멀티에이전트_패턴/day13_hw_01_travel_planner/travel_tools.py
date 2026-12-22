@@ -13,7 +13,7 @@ from typing import Literal
 import requests
 from langchain_core.tools import tool
 
-USER_AGENT = "sesac-travel-planner/0.1 (classroom assignment example)"  # 괄호 안을 내 GitHub 저장소 주소로 바꿉니다
+USER_AGENT = "sesac-travel-planner/0.1 (https://github.com/eunyeong-bae/sesac-step2-work)"  # 괄호 안을 내 GitHub 저장소 주소로 바꿉니다
 FORECAST_DAYS = 16  # 예보가 있는 날 수(오늘 포함)
 GUIDE_CHARS = 2500  # 여행 안내 절 하나의 최대 글자 수
 
