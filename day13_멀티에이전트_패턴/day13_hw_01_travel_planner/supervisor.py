@@ -10,16 +10,16 @@ from langchain_upstage import ChatUpstage
 from specialists import create_specialists
 
 
-def create_supervisor(tool_trace=None):
+def create_supervisor(tool_trace=None, callback_factory=None, today=None, checkpointer=None):
     """네 스페셜리스트를 도구로 연결한 수퍼바이저를 만듭니다."""
-    agents = create_specialists()
+    agents = create_specialists(callback_factory=callback_factory)
 
     def run_agent(name, request):
         result = agents[name].invoke(
             {"messages": [{"role": "user", "content": request}]},
             config={"max_concurrency": 1},
         )
-        if tool_trace is not None and name in ("날씨", "환율과 예산"):
+        if tool_trace is not None and name in ("날씨", "환율과 예산", "여행지"):
             tool_calls = {}
             entries = []
             for message in result["messages"]:
@@ -72,7 +72,7 @@ def create_supervisor(tool_trace=None):
         """여행 조건과 날씨, 환율·예산, 여행지 담당자의 답변을 전달해 일정표를 작성합니다."""
         return run_agent("일정표", request)
 
-    today = date.today()
+    today = today or date.today()
     weekdays = ("월", "화", "수", "목", "금", "토", "일")
     prompt = f"""당신은 여행 계획 수퍼바이저입니다. 오늘은 {today} ({weekdays[today.weekday()]}요일)입니다.
 상대 날짜를 오늘 기준으로 해석해 YYYY-MM-DD 형식으로 담당자에게 전달하세요.
@@ -86,9 +86,12 @@ def create_supervisor(tool_trace=None):
 예보가 없다면 예보가 없다고 밝히고 날씨를 지어내지 마세요. 예산 제안과 실제 가격을 구분하세요.
 금액의 통화와 숫자를 바꾸지 말고, 여행 안내 확인에 실패했다면 그 사실을 일정표에 전달하세요.
 스페셜리스트에게 맡긴 결과를 충실하게 반영해 한국어로 답하세요."""
-    model = ChatUpstage(model="solar-mini-4-5", base_url="https://api.upstage.ai/v1", temperature=0)
+    prompt += "\n기존 일정의 일부를 수정할 때는 사용자가 요청한 부분만 바꾸고 나머지는 그대로 유지하세요."
+    callbacks = [callback_factory("수퍼바이저")] if callback_factory else None
+    model = ChatUpstage(model="solar-mini-4-5", base_url="https://api.upstage.ai/v1", temperature=0, callbacks=callbacks)
     return create_agent(
         model,
         tools=[weather_specialist, budget_specialist, places_specialist, itinerary_specialist],
         system_prompt=prompt,
+        checkpointer=checkpointer,
     )
